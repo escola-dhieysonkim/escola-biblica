@@ -8,107 +8,543 @@
     :root {
       --bg-black: #060608;
       --bg-card: #111116;
+      --bg-card-hover: #171522;
       --purple-main: #9d4edd;
       --purple-neon: #b565f7;
       --purple-light: #d7a8ff;
       --border-soft: rgba(181, 101, 247, 0.28);
+      --border-strong: rgba(181, 101, 247, 0.55);
       --text-white: #ffffff;
       --text-muted: #b8b8c7;
       --whatsapp: #25d366;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    html { scroll-behavior: smooth; }
-    body { background-color: var(--bg-black); color: var(--text-white); line-height: 1.5; overflow-x: hidden; padding-bottom: 84px; }
-    .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
 
-    /* TOPO */
-    .top-header { padding: 24px 0 14px; display: flex; justify-content: center; align-items: center; }
-    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text-white); }
-    .brand-logo { height: 46px; width: auto; max-width: 135px; object-fit: contain; border-radius: 8px; display: block; }
-    .logo-placeholder { display: none; padding: 7px 12px; border: 1px dashed var(--purple-neon); border-radius: 8px; font-size: 0.72rem; color: var(--purple-light); }
-    .brand-dk { font-size: 1.5rem; font-weight: 800; letter-spacing: 1.5px; }
-    .brand-tag { font-size: 0.8rem; color: var(--purple-light); border: 1px solid var(--border-soft); padding: 2px 9px; border-radius: 6px; }
+    html {
+      scroll-behavior: smooth;
+    }
 
-    .quick-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 6px 0 28px; }
-    .quick-nav a { color: var(--text-muted); text-decoration: none; font-size: 0.84rem; font-weight: 600; padding: 7px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); transition: 0.2s; }
-    .quick-nav a:hover { color: var(--text-white); border-color: var(--purple-neon); background: rgba(157,78,221,0.14); }
-    .quick-nav a.nav-aluno { border-color: var(--purple-neon); color: var(--purple-light); background: rgba(157,78,221,0.16); font-weight: 700; }
+    body {
+      background-color: var(--bg-black);
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(157, 78, 221, 0.14) 0%, transparent 65%),
+        linear-gradient(180deg, #060608 0%, #100b1a 45%, #060608 100%);
+      background-attachment: fixed;
+      color: var(--text-white);
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: 90px;
+    }
 
-    body.modo-aluno .hero, body.modo-aluno .benefits-section, body.modo-aluno .about-section, body.modo-aluno .catalog-section, body.modo-aluno .plans-section, body.modo-aluno .unlock-section { display: none !important; }
-    .aluno-page { display: none; padding: 12px 0 48px; }
-    body.modo-aluno .aluno-page { display: block; }
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
-    /* HERO */
-    .hero { text-align: center; padding-bottom: 44px; }
-    .hero-badge { display: inline-block; background: rgba(181,101,247,0.2); border: 1px solid var(--purple-neon); color: var(--purple-light); padding: 5px 16px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px; }
-    .hero-title { font-size: 2.5rem; line-height: 1.1; font-weight: 900; color: var(--purple-neon); text-transform: uppercase; margin-bottom: 16px; }
-    .hero-subtitle { font-size: 1.15rem; color: #f1f1f5; max-width: 680px; margin: 0 auto 28px; }
-    .hero-subtitle .highlight { color: var(--purple-light); font-weight: 800; }
+    /* ================= HEADER (ESTILO SHALLOM COM CORES OFICIAIS) ================= */
+    .site-header {
+      background: rgba(6, 6, 8, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-soft);
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      padding: 16px 0;
+    }
 
-    .video-box { position: relative; width: 100%; max-width: 640px; margin: 0 auto 28px; aspect-ratio: 16 / 9; background: #14141b; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 16px 36px rgba(0,0,0,0.65); }
-    .video-cover { position: absolute; inset: 0; background: linear-gradient(135deg, #1b102c, #0d0d14); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; cursor: pointer; text-decoration: none; color: var(--text-white); }
-    .video-cover-header { position: absolute; top: 14px; left: 16px; right: 16px; text-align: left; }
-    .video-cover-header strong { display: block; font-size: 0.98rem; }
-    .video-cover-header span { font-size: 0.8rem; color: #e2e2ee; }
-    .yt-play-btn { width: 68px; height: 48px; background: #ff0000; border-radius: 12px; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(255,0,0,0.45); transition: 0.2s; }
-    .video-cover:hover .yt-play-btn { transform: scale(1.08); }
-    .yt-direct-hint { position: absolute; bottom: 12px; right: 14px; background: rgba(6,6,10,0.85); border: 1px solid rgba(255,255,255,0.2); font-size: 0.74rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
 
-    .btn-pill { display: inline-flex; align-items: center; justify-content: center; width: 100%; max-width: 340px; padding: 16px 24px; border-radius: 999px; border: none; background: var(--purple-main); color: var(--text-white); font-size: 0.96rem; font-weight: 800; text-decoration: none; cursor: pointer; box-shadow: 0 0 28px rgba(157,78,221,0.55); transition: 0.2s; }
-    .btn-pill:hover { background: var(--purple-neon); transform: translateY(-2px); }
-    .btn-outline { display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 13px 18px; border-radius: 999px; border: 1px solid var(--purple-main); background: rgba(157,78,221,0.08); color: var(--text-white); font-size: 0.86rem; font-weight: 700; text-decoration: none; cursor: pointer; transition: 0.2s; }
-    .btn-outline:hover { background: var(--purple-main); }
+    .brand-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
 
-    /* BENEFÍCIOS */
-    .benefits-section { background: linear-gradient(180deg, #431675 0%, #1d0936 55%, #060608 100%); padding: 52px 0 44px; }
-    .section-heading { text-align: center; font-size: 1.95rem; font-weight: 800; letter-spacing: 1px; margin-bottom: 28px; text-transform: uppercase; }
-    .benefits-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-    .benefit-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(215,168,255,0.22); border-radius: 18px; padding: 26px 20px; text-align: center; backdrop-filter: blur(6px); }
-    .benefit-icon { width: 40px; height: 40px; margin: 0 auto 12px; color: var(--purple-light); }
-    .benefit-card p { font-size: 1.02rem; color: #f4f4f8; font-weight: 500; }
+    .brand-symbol {
+      width: 44px;
+      height: 44px;
+      border: 1.5px solid var(--purple-neon);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 1px;
+      background: rgba(157, 78, 221, 0.16);
+      box-shadow: 0 0 16px rgba(181, 101, 247, 0.35);
+    }
 
-    /* SOBRE O PASTOR */
-    .about-section { padding: 48px 0; }
-    .about-layout { background: linear-gradient(145deg, #161026, #0d0d14); border: 1.5px solid var(--border-soft); border-radius: 24px; padding: 36px 32px; display: grid; grid-template-columns: 320px 1fr; gap: 36px; align-items: center; box-shadow: 0 16px 40px rgba(0,0,0,0.5); }
-    .about-photo-col { display: flex; justify-content: center; }
-    .pastor-photo-wrap { border-radius: 20px; overflow: hidden; border: 2px solid rgba(181,101,247,0.45); background: #14141c; aspect-ratio: 4 / 5; width: 100%; max-width: 320px; box-shadow: 0 12px 30px rgba(0,0,0,0.7); }
-    .pastor-photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
-    .about-text-col { display: flex; flex-direction: column; gap: 16px; }
-    .about-badge { font-size: 0.74rem; font-weight: 800; color: var(--purple-light); letter-spacing: 2px; text-transform: uppercase; }
-    .about-title { font-size: 1.85rem; font-weight: 800; color: #ffffff; line-height: 1.25; }
-    .about-title span { color: var(--purple-neon); display: block; }
-    .about-desc { font-size: 1.02rem; color: #e2e2ee; line-height: 1.7; }
-    .about-pills { display: flex; flex-wrap: wrap; gap: 10px; }
-    .about-pill-item { font-size: 0.8rem; font-weight: 700; color: var(--purple-light); background: rgba(157,78,221,0.15); border: 1px solid rgba(181,101,247,0.35); padding: 6px 14px; border-radius: 999px; }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #ffffff;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      letter-spacing: 1.5px;
+      color: var(--purple-light);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--purple-light);
+    }
+
+    .btn-header-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 22px;
+      background: var(--purple-main);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border-radius: 4px;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 0 20px rgba(157, 78, 221, 0.45);
+      white-space: nowrap;
+    }
+
+    .btn-header-cta:hover {
+      background: var(--purple-neon);
+      transform: translateY(-1px);
+      box-shadow: 0 0 26px rgba(181, 101, 247, 0.65);
+    }
+
+    @media (max-width: 890px) {
+      .nav-links { display: none; }
+    }
+
+    /* Alternância para Área do Aluno */
+    body.modo-aluno .hero,
+    body.modo-aluno .about-section,
+    body.modo-aluno .benefits-section,
+    body.modo-aluno .catalog-section,
+    body.modo-aluno .plans-section,
+    body.modo-aluno .unlock-section {
+      display: none !important;
+    }
+
+    .aluno-page {
+      display: none;
+      padding: 24px 0 60px;
+    }
+
+    body.modo-aluno .aluno-page {
+      display: block;
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      text-align: center;
+      padding: 52px 0 28px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(181, 101, 247, 0.18);
+      border: 1px solid var(--purple-neon);
+      color: var(--purple-light);
+      padding: 5px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-size: 2.6rem;
+      line-height: 1.1;
+      font-weight: 900;
+      color: var(--purple-neon);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      letter-spacing: 1.5px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.12rem;
+      color: #f1f1f5;
+      max-width: 680px;
+      margin: 0 auto 30px;
+    }
+
+    .hero-subtitle strong {
+      color: var(--purple-light);
+    }
+
+    .video-box {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto 30px;
+      aspect-ratio: 16 / 9;
+      background: #14141b;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.8), 0 0 24px rgba(157, 78, 221, 0.25);
+    }
+
+    .video-cover {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #1b102c, #0d0d14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--text-white);
+    }
+
+    .video-cover-header {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      text-align: left;
+    }
+
+    .video-cover-header strong {
+      display: block;
+      font-size: 0.98rem;
+    }
+
+    .video-cover-header span {
+      font-size: 0.8rem;
+      color: var(--purple-light);
+    }
+
+    .yt-play-btn {
+      width: 68px;
+      height: 48px;
+      background: #ff0000;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(255, 0, 0, 0.45);
+      transition: transform 0.2s ease;
+    }
+
+    .video-cover:hover .yt-play-btn {
+      transform: scale(1.08);
+    }
+
+    .yt-direct-hint {
+      position: absolute;
+      bottom: 12px;
+      right: 14px;
+      background: rgba(6, 6, 10, 0.88);
+      border: 1px solid var(--border-soft);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--purple-light);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* ================= SOBRE O PASTOR (LOGO APÓS O VÍDEO) ================= */
+    .about-section {
+      padding: 34px 0 46px;
+    }
+
+    .about-wrap {
+      background: linear-gradient(145deg, #161026 0%, #0e0e14 100%);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 36px 32px;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 36px;
+      align-items: center;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(157, 78, 221, 0.12);
+    }
+
+    .pastor-img-box {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--border-strong);
+      aspect-ratio: 4 / 5;
+      width: 100%;
+      max-width: 300px;
+      background: #14141c;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+    }
+
+    .pastor-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .about-content {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .about-badge {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--purple-light);
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    .about-content h2 {
+      font-size: 1.95rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .about-content h2 span {
+      color: var(--purple-neon);
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .about-content p {
+      font-size: 1.02rem;
+      color: #e2e2ee;
+      line-height: 1.7;
+    }
+
+    .about-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .about-pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--purple-light);
+      background: rgba(157, 78, 221, 0.16);
+      border: 1px solid var(--border-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
 
     @media (max-width: 820px) {
-      .about-layout { grid-template-columns: 1fr; padding: 28px 20px; text-align: center; }
+      .about-wrap {
+        grid-template-columns: 1fr;
+        padding: 26px 20px;
+        text-align: center;
+      }
       .about-pills { justify-content: center; }
     }
 
-    /* CATÁLOGO DE AULAS */
-    .catalog-section { padding: 36px 0 44px; }
-    .catalog-intro { text-align: center; font-size: 1.55rem; font-weight: 400; margin-bottom: 22px; }
-    .catalog-intro span { display: block; color: var(--purple-neon); font-weight: 800; margin-top: 4px; }
-    .access-banner { background: linear-gradient(145deg, #19102b, #111116); border: 1px solid var(--border-soft); border-radius: 16px; padding: 14px 16px; margin: 0 auto 20px; max-width: 720px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.85rem; }
-    .access-banner button { padding: 9px 14px; border-radius: 999px; border: none; background: var(--purple-main); color: #ffffff; font-size: 0.78rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
-    .search-box { width: 100%; max-width: 720px; margin: 0 auto 14px; display: block; padding: 14px 18px; border-radius: 999px; border: 1px solid var(--border-soft); background: var(--bg-card); color: var(--text-white); font-size: 0.95rem; outline: none; }
-    .search-box:focus { border-color: var(--purple-neon); box-shadow: 0 0 0 3px rgba(157,78,221,0.2); }
-    .theme-filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
-    .theme-btn { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border-soft); background: var(--bg-card); color: var(--text-muted); font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: 0.2s; }
-    .theme-btn.active, .theme-btn:hover { background: var(--purple-main); color: var(--text-white); border-color: var(--purple-main); }
+    /* ================= BENEFÍCIOS ================= */
+    .benefits-section {
+      padding: 44px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(157, 78, 221, 0.03);
+    }
 
-    .course-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
-    .course-item { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; transition: 0.25s; }
-    .course-item:hover { border-color: var(--purple-neon); transform: translateY(-3px); box-shadow: 0 10px 24px rgba(157,78,221,0.15); }
-    .course-top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .course-number { font-size: 0.95rem; font-weight: 800; color: var(--purple-light); }
-    .badge-status { font-size: 0.72rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
-    .badge-liberada { background: rgba(37,211,102,0.16); color: #6ef09c; border: 1px solid rgba(37,211,102,0.45); }
-    .badge-bloqueada { background: rgba(255,255,255,0.06); color: var(--text-muted); border: 1px solid rgba(255,255,255,0.14); }
+    .section-title {
+      text-align: center;
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #ffffff;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
 
-    .course-thumb-box {
+    .section-title span {
+      color: var(--purple-neon);
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .benefit-item {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 22px 18px;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .benefit-item:hover {
+      border-color: var(--purple-neon);
+      transform: translateY(-2px);
+    }
+
+    .benefit-item p {
+      font-size: 0.96rem;
+      color: #f4f4f8;
+      font-weight: 500;
+    }
+
+    /* ================= CATÁLOGO DE AULAS ================= */
+    .catalog-section {
+      padding: 50px 0 40px;
+    }
+
+    .search-box {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto 16px;
+      display: block;
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-white);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--purple-neon);
+      box-shadow: 0 0 0 3px rgba(157, 78, 221, 0.25);
+    }
+
+    .theme-filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 30px;
+    }
+
+    .theme-btn {
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn.active, .theme-btn:hover {
+      background: var(--purple-main);
+      color: #ffffff;
+      border-color: var(--purple-main);
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 22px;
+    }
+
+    .course-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.25s ease;
+    }
+
+    .course-card:hover {
+      border-color: var(--purple-neon);
+      box-shadow: 0 10px 24px rgba(157, 78, 221, 0.18);
+      transform: translateY(-2px);
+    }
+
+    .course-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .course-idx {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--purple-light);
+    }
+
+    .course-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-locked {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .badge-open {
+      background: rgba(37, 211, 102, 0.16);
+      color: #6ef09c;
+      border: 1px solid rgba(37, 211, 102, 0.45);
+    }
+
+    .course-thumb-wrap {
       width: 100%;
       aspect-ratio: 16 / 9;
       border-radius: 12px;
@@ -116,21 +552,27 @@
       margin-bottom: 14px;
       position: relative;
       background: #14141c;
-      border: 1px solid rgba(255,255,255,0.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: pointer;
     }
-    .course-thumb-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .course-thumb-overlay {
+
+    .course-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .course-thumb-mask {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.6) 100%);
+      background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.7) 100%);
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .course-thumb-btn {
+
+    .course-thumb-play {
       width: 44px;
       height: 32px;
       background: #ff0000;
@@ -138,14 +580,27 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
     }
 
-    .course-title { font-size: 1.12rem; font-weight: 700; line-height: 1.35; margin-bottom: 8px; min-height: 44px; }
-    .course-meta { list-style: none; margin-bottom: 16px; color: var(--text-muted); font-size: 0.82rem; text-transform: uppercase; line-height: 1.6; }
-    .course-actions { display: flex; flex-direction: column; gap: 10px; margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08); }
-    
-    .btn-buy-card {
+    .course-heading {
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 8px;
+      color: #ffffff;
+      min-height: 44px;
+    }
+
+    .course-details {
+      list-style: none;
+      margin-bottom: 16px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      line-height: 1.6;
+    }
+
+    .btn-card-pix {
       width: 100%;
       padding: 13px 16px;
       border-radius: 999px;
@@ -155,69 +610,192 @@
       font-size: 0.88rem;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 0 16px rgba(157, 78, 221, 0.4);
-      transition: all 0.2s ease;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
+      box-shadow: 0 0 16px rgba(157, 78, 221, 0.4);
+      transition: all 0.2s ease;
     }
-    .btn-buy-card:hover {
+
+    .btn-card-pix:hover {
       background: var(--purple-neon);
       transform: translateY(-2px);
     }
 
-    .btn-assistir-direto { width: 100%; display: inline-flex; align-items: center; justify-content: center; padding: 13px 16px; border-radius: 999px; border: none; background: var(--whatsapp); color: #06210f; font-size: 0.88rem; font-weight: 800; text-decoration: none; cursor: pointer; }
-    .empty-msg { text-align: center; color: var(--text-muted); padding: 24px 0; grid-column: 1 / -1; }
+    .btn-watch-open {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--whatsapp);
+      color: #06210f;
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
 
-    /* PLANOS E DESTAQUES */
-    .plans-section { padding: 36px 0 44px; }
-    .plan-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 28px; }
-    .plan-card { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.12); border-radius: 18px; padding: 24px 20px; display: flex; flex-direction: column; justify-content: space-between; transition: 0.2s; }
-    .plan-card:hover { transform: translateY(-3px); }
-    
-    .plan-card.featured { border: 2px solid var(--purple-neon); background: linear-gradient(155deg, #201037, #111116); box-shadow: 0 0 28px rgba(157,78,221,0.35); }
-    .plan-card.levitico-destaque { border: 2px solid #6ef09c; background: linear-gradient(155deg, #0e2417, #111116); box-shadow: 0 0 24px rgba(110,240,156,0.25); }
+    /* ================= PLANOS E COMBOS ================= */
+    .plans-section {
+      padding: 44px 0;
+    }
 
-    .plan-badge { background: var(--purple-main); color: var(--text-white); font-size: 0.72rem; font-weight: 800; padding: 4px 12px; border-radius: 999px; text-transform: uppercase; margin-bottom: 12px; align-self: flex-start; }
-    .plan-badge.green { background: #25d366; color: #06210f; }
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
 
-    .plan-card h3 { font-size: 1.25rem; margin-bottom: 6px; }
-    .plan-price { font-size: 2.1rem; font-weight: 900; color: var(--purple-light); margin: 8px 0 10px; }
-    .plan-price.green-text { color: #6ef09c; }
-    .plan-price small { font-size: 0.85rem; font-weight: 500; color: var(--text-muted); }
-    .plan-desc { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 18px; line-height: 1.5; }
+    .plan-box {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
 
-    /* MODAL DE CHECKOUT DIRETO */
+    .plan-box.highlight {
+      border: 2px solid var(--purple-neon);
+      background: linear-gradient(155deg, #1c122e 0%, #111116 100%);
+      box-shadow: 0 0 28px rgba(157, 78, 221, 0.35);
+    }
+
+    .plan-box.levitico {
+      border: 2px solid #6ef09c;
+      background: linear-gradient(155deg, #0d2217 0%, #111116 100%);
+      box-shadow: 0 0 24px rgba(110, 240, 156, 0.25);
+    }
+
+    .plan-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 12px;
+      align-self: flex-start;
+      background: var(--purple-main);
+      color: #ffffff;
+    }
+
+    .plan-tag.green {
+      background: #25d366;
+      color: #06210f;
+    }
+
+    .plan-box h3 {
+      font-size: 1.25rem;
+      color: #ffffff;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .plan-value {
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: var(--purple-light);
+      margin: 8px 0 10px;
+    }
+
+    .plan-value.green-txt {
+      color: #6ef09c;
+    }
+
+    .plan-value small {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .plan-info {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    /* ================= DESBLOQUEIO ================= */
+    .unlock-section {
+      padding: 40px 0 30px;
+    }
+
+    .unlock-card {
+      max-width: 660px;
+      margin: 0 auto;
+      background: linear-gradient(150deg, #1b102e 0%, #0d0d14 100%);
+      border: 2px solid var(--purple-neon);
+      border-radius: 20px;
+      padding: 32px 26px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .field-lbl {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .field-box {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #161620;
+      color: #ffffff;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    .field-box:focus {
+      border-color: var(--purple-neon);
+      box-shadow: 0 0 0 3px rgba(157, 78, 221, 0.25);
+    }
+
+    /* ================= MODAL PIX ================= */
     .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.82);
+      background: rgba(0, 0, 0, 0.84);
       backdrop-filter: blur(8px);
       z-index: 1000;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
+
     .modal-overlay.active { display: flex; }
-    .modal-content {
+
+    .modal-card {
       background: linear-gradient(160deg, #18112b 0%, #0d0d14 100%);
       border: 1.5px solid var(--purple-neon);
-      border-radius: 24px;
+      border-radius: 20px;
       width: 100%;
-      max-width: 520px;
-      max-height: 92vh;
+      max-width: 500px;
+      max-height: 94vh;
       overflow-y: auto;
       padding: 26px 22px;
       position: relative;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba(157,78,221,0.3);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(157, 78, 221, 0.3);
     }
-    .modal-close {
+
+    .modal-close-btn {
       position: absolute;
       top: 14px;
       right: 16px;
-      background: rgba(255,255,255,0.1);
+      background: rgba(255, 255, 255, 0.1);
       border: none;
       color: #ffffff;
       width: 32px;
@@ -225,37 +803,45 @@
       border-radius: 50%;
       font-size: 1.1rem;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
-    .modal-close:hover { background: rgba(255,255,255,0.25); }
 
-    .modal-header { text-align: center; margin-bottom: 18px; }
-    .modal-header h3 { font-size: 1.35rem; color: #ffffff; margin-bottom: 4px; }
-    .modal-header p { font-size: 0.9rem; color: var(--purple-light); }
-    .modal-price-badge { display: inline-block; font-size: 1.6rem; font-weight: 900; color: #6ef09c; margin: 8px 0; }
+    .modal-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
 
-    .modal-step-box {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(181, 101, 247, 0.2);
-      border-radius: 16px;
+    .modal-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .modal-price {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #6ef09c;
+      margin: 6px 0;
+    }
+
+    .modal-block {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
       padding: 16px;
       margin-bottom: 16px;
     }
-    .modal-step-title {
-      font-size: 0.82rem;
+
+    .modal-block-lbl {
+      font-size: 0.8rem;
       font-weight: 800;
-      color: var(--purple-light);
-      text-transform: uppercase;
       letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--purple-light);
       margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
 
-    .qr-wrapper {
+    .qr-frame {
       background: #ffffff;
       width: 190px;
       height: 190px;
@@ -266,298 +852,379 @@
       align-items: center;
       justify-content: center;
     }
-    .qr-wrapper img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .copy-box {
+
+    .qr-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .pix-data-box {
       background: #12121a;
-      border: 1px solid rgba(255,255,255,0.12);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 10px;
       padding: 12px;
       font-size: 0.88rem;
-      word-break: break-all;
-      margin-bottom: 10px;
       text-align: center;
+      margin-bottom: 10px;
       color: #f1f1f5;
+      word-break: break-all;
     }
 
-    /* SEÇÃO DE DESBLOQUEIO */
-    .unlock-section { padding: 30px 0 44px; }
-    .unlock-box {
+    /* ================= ÁREA DO ALUNO ================= */
+    .aluno-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .btn-aluno-nav {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--text-white);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .aluno-card {
       max-width: 680px;
-      margin: 0 auto;
-      background: linear-gradient(150deg, #1b102e 0%, #0d0d14 100%);
-      border: 2px solid var(--purple-neon);
-      border-radius: 24px;
-      padding: 32px 24px;
-      box-shadow: 0 16px 40px rgba(0,0,0,0.6);
+      margin: 0 auto 20px;
+      background: linear-gradient(145deg, #21103b, #111116);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 18px 20px;
     }
-    .field-label { display: block; font-size: 0.84rem; color: var(--text-muted); margin-bottom: 6px; }
-    .field-input { width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16); background: #161620; color: var(--text-white); font-size: 0.95rem; margin-bottom: 14px; outline: none; }
-    .field-input:focus { border-color: var(--purple-neon); box-shadow: 0 0 0 3px rgba(157,78,221,0.25); }
 
-    /* PÁGINA DO ALUNO */
-    .aluno-topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 22px; }
-    .aluno-btn-voltar { background: transparent; border: 1px solid rgba(255,255,255,0.2); color: var(--text-white); padding: 8px 16px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
-    .aluno-status-card { max-width: 680px; margin: 0 auto 20px; background: linear-gradient(145deg, #21103b, #111116); border: 1px solid var(--border-soft); border-radius: 18px; padding: 18px 20px; }
-    .aluno-status-card h2 { font-size: 1.3rem; margin-bottom: 4px; }
-    .aluno-status-card p { font-size: 0.88rem; color: var(--purple-light); }
-    .aluno-player-titulo { max-width: 680px; margin: 0 auto 10px; font-size: 1.05rem; font-weight: 700; }
-    .aluno-playlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin: 18px 0 36px; }
-    .aluno-video-item { width: 100%; text-align: left; background: var(--bg-card); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 14px 16px; color: #ffffff; text-decoration: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; transition: 0.2s; }
-    .aluno-video-item:hover, .aluno-video-item.tocando { border-color: var(--purple-neon); background: rgba(157,78,221,0.18); }
-    .aluno-video-item small { display: block; color: var(--purple-light); font-size: 0.76rem; margin-top: 2px; }
-    .aluno-play-badge { font-size: 0.76rem; font-weight: 800; color: #6ef09c; white-space: nowrap; }
+    .aluno-playlist {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 12px;
+      margin: 18px 0 36px;
+    }
 
-    /* CERTIFICADO */
-    .aluno-cert-card { max-width: 680px; margin: 0 auto; background: linear-gradient(150deg, #1b0f2e, #101017); border: 1.5px solid var(--border-soft); border-radius: 20px; padding: 28px 24px; }
-    .cert-preview { display: none; background: linear-gradient(135deg, #21113b, #0d0d14); border: 2px solid var(--purple-light); border-radius: 16px; padding: 22px 18px; text-align: center; margin: 18px 0; }
+    .aluno-item {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: #ffffff;
+      text-decoration: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.2s ease;
+    }
 
-    .wa-float { position: fixed; right: 18px; bottom: 18px; z-index: 900; display: inline-flex; align-items: center; gap: 8px; background: var(--whatsapp); color: #06210f; font-weight: 800; font-size: 0.88rem; text-decoration: none; padding: 12px 16px; border-radius: 999px; box-shadow: 0 8px 24px rgba(37,211,102,0.35); }
-    footer { text-align: center; color: var(--text-muted); font-size: 0.82rem; padding: 24px 16px 10px; border-top: 1px solid rgba(255,255,255,0.08); }
+    .aluno-item:hover, .aluno-item.tocando {
+      border-color: var(--purple-neon);
+      background: rgba(157, 78, 221, 0.18);
+    }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: #060608;
+      padding: 40px 0 20px;
+      text-align: center;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .footer-brand .brand-symbol {
+      width: 38px;
+      height: 38px;
+      font-size: 1.15rem;
+    }
+
+    .footer-brand .brand-name {
+      font-size: 0.95rem;
+    }
+
+    .wa-floating {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--whatsapp);
+      color: #06210f;
+      font-weight: 800;
+      font-size: 0.88rem;
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
+    }
   </style>
 </head>
 <body>
 
-  <!-- TOPO -->
-  <header class="top-header container">
-    <a href="#" class="brand" onclick="voltarParaInicio()">
-      <div class="brand-logo-wrap">
-        <img src="logo.png" alt="Logo Instituto Teológico Getsêmani" class="brand-logo" onerror="this.style.display='none'; document.getElementById('logo-aviso').style.display='inline-block';">
-        <span id="logo-aviso" class="logo-placeholder">SUA LOGO (logo.png)</span>
-      </div>
-      <div class="brand-text">
-        <span class="brand-dk">ITG</span>
-        <span class="brand-tag">ensino</span>
-      </div>
-    </a>
+  <!-- ================= HEADER ESTILO SHALLOM ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand-box" onclick="voltarParaInicio()">
+        <div class="brand-symbol">DK</div>
+        <div class="brand-text">
+          <span class="brand-name">Instituto Teológico Getsêmani</span>
+          <span class="brand-sub">Pastor Dhieyson Kim</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#inicio" onclick="voltarParaInicio()">Início</a></li>
+          <li><a href="#pastor" onclick="voltarParaInicio()">Sobre o Pastor</a></li>
+          <li><a href="#cursos" onclick="voltarParaInicio()">Cursos &amp; Aulas</a></li>
+          <li><a href="#especializacao" onclick="voltarParaInicio()">Especializações</a></li>
+          <li><a href="#desbloqueio" onclick="voltarParaInicio()">Ativar Acesso</a></li>
+          <li><a href="#pagina-aluno" onclick="abrirPaginaAluno(event)" style="color:var(--purple-light); font-weight:700;">Área do Aluno</a></li>
+        </ul>
+      </nav>
+
+      <a href="https://wa.me/553898435341?text=Ol%C3%A1%2C%20Pastor%20Dhieyson%20Kim!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20o%20Instituto%20Teol%C3%B3gico%20Gets%C3%AAmani." target="_blank" class="btn-header-cta">
+        WHATSAPP DIRETO
+      </a>
+    </div>
   </header>
 
-  <nav class="quick-nav container">
-    <a href="#aulas" onclick="voltarParaInicio()">Aulas &amp; Catálogo</a>
-    <a href="#planos" onclick="voltarParaInicio()">Planos &amp; Inscrição</a>
-    <a href="#desbloqueio" onclick="voltarParaInicio()">Ativar meu Acesso</a>
-    <a href="#pastor" onclick="voltarParaInicio()">Sobre o Pastor</a>
-    <a href="#pagina-aluno" class="nav-aluno" onclick="abrirPaginaAluno(event)">▶ Minhas Aulas</a>
-  </nav>
-
-  <!-- HERO -->
-  <section class="hero container">
+  <!-- ================= HERO ================= -->
+  <section class="hero container" id="inicio">
     <span class="hero-badge">Black Friday • Oferta Especial</span>
     <h1 class="hero-title">INSTITUTO TEOLÓGICO<br>GETSÊMANI</h1>
     <p class="hero-subtitle">
       Aprofunde seus estudos bíblicos com excelência teológica. Cursos avulsos, especializações e estudos temáticos com Certificado Oficial de Conclusão ministrados pelo <strong>Pastor Dhieyson Kim</strong>.
     </p>
 
-    <div class="video-box" id="hero-video-container"></div>
-    <a href="#aulas" class="btn-pill">ESCOLHER MINHA AULA</a>
+    <div class="video-box" id="hero-video-box"></div>
   </section>
 
-  <!-- BENEFÍCIOS -->
-  <section class="benefits-section" id="beneficios">
-    <div class="container">
-      <h2 class="section-heading">BENEFÍCIOS DO INSTITUTO</h2>
-      <div class="benefits-list">
-        <div class="benefit-card">
-          <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M10 8.5l4 2-4 2v-4z"/></svg>
-          <p>Aulas bíblicas novas toda semana organizadas por temas</p>
+  <!-- ================= SOBRE O PASTOR (LOGO APÓS O VÍDEO) ================= -->
+  <section class="about-section container" id="pastor">
+    <div class="about-wrap">
+      <div style="display:flex; justify-content:center;">
+        <div class="pastor-img-box">
+          <img src="pastor.jpg" alt="Pastor Dhieyson Kim" onerror="this.style.display='none'; document.getElementById('foto-aviso').style.display='block';">
+          <div id="foto-aviso" style="display:none; color:var(--purple-light); font-size:0.8rem; text-align:center; padding:30px 10px;">pastor.jpg</div>
         </div>
-        <div class="benefit-card">
-          <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5 7 21l5-2.5L17 21l-1.5-8.5"/></svg>
-          <p>Certificado Oficial emitido com seu CPF na Área do Aluno</p>
-        </div>
-        <div class="benefit-card">
-          <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <p>Pesquisa rápida por livro bíblico, temas centrais ou palavras-chave</p>
-        </div>
-        <div class="benefit-card">
-          <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-          <p>Chave de Acesso Exclusiva enviada pelo Pastor via WhatsApp</p>
-        </div>
-        <div class="benefit-card">
-          <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-          <p>Condição especial de Black Friday em combos e especializações</p>
+      </div>
+
+      <div class="about-content">
+        <span class="about-badge">Direção &amp; Docência</span>
+        <h2>Pastor Dhieyson Kim <span>Compromisso e Fidelidade às Escrituras</span></h2>
+        <p>
+          O <strong>Pastor Dhieyson Kim</strong> é escritor e teólogo dedicado à expansão do Reino de Deus. Casado há 15 anos com a missionária Rafaela Cristina — com quem compartilha uma história de duas décadas —, é pai de duas filhas.
+        </p>
+        <p>
+          Bacharel e mestre em Teologia com especialização em Exegese e Análise Textual, busca contribuir para o crescimento espiritual da Igreja por meio do ensino bíblico fundamentado, da reflexão teológica e da exposição fiel das Escrituras Sagradas.
+        </p>
+        <div class="about-pills">
+          <span class="about-pill">Exegese Bíblica</span>
+          <span class="about-pill">Análise Textual</span>
+          <span class="about-pill">Certificado Oficial</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CATÁLOGO DE AULAS -->
-  <section class="catalog-section container" id="aulas">
-    <h2 class="catalog-intro">Escolha sua aula e assista hoje mesmo: <span>AULAS DISPONÍVEIS:</span></h2>
-    
-    <div class="access-banner" id="banner-status-catalogo">
-      <span>Já efetuou o pagamento e recebeu sua chave de acesso?</span>
-      <button type="button" onclick="irParaAtivacao()">ATIVAR MINHA AULA</button>
+  <!-- ================= BENEFÍCIOS ================= -->
+  <section class="benefits-section">
+    <div class="container">
+      <h2 class="section-title">Benefícios do <span>Instituto</span></h2>
+      <div class="benefits-grid">
+        <div class="benefit-item">
+          <p>Exegese versículo por versículo e rigor doutrinário</p>
+        </div>
+        <div class="benefit-item">
+          <p>Certificado Oficial de Conclusão emitido com seu CPF</p>
+        </div>
+        <div class="benefit-item">
+          <p>Acesso vitalício aos estudos adquiridos sem mensalidades fixas</p>
+        </div>
+        <div class="benefit-item">
+          <p>Liberação imediata mediante chave individual no WhatsApp</p>
+        </div>
+      </div>
     </div>
-
-    <input type="text" id="campo-busca" class="search-box" placeholder="Pesquisar por tema, livro bíblico ou palavra..." oninput="renderizarAulas()">
-    <div class="theme-filters" id="filtros-temas"></div>
-    <div class="course-list" id="lista-aulas"></div>
   </section>
 
-  <!-- SEÇÃO DE PLANOS E DESTAQUES -->
-  <section class="plans-section container" id="planos">
-    <h2 class="section-heading">ESPECIALIZAÇÕES &amp; COMBOS</h2>
-    <div class="plan-cards">
+  <!-- ================= CATÁLOGO DE AULAS ================= -->
+  <section class="catalog-section container" id="cursos">
+    <h2 class="section-title">Aulas &amp; <span>Módulos Disponíveis</span></h2>
+
+    <input
+      type="text"
+      id="campo-busca"
+      class="search-box"
+      placeholder="Pesquisar por tema, livro bíblico ou palavra..."
+      oninput="renderizarAulas()"
+    >
+
+    <div class="theme-filters" id="filtros-temas"></div>
+    <div class="course-grid" id="lista-aulas"></div>
+  </section>
+
+  <!-- ================= ESPECIALIZAÇÕES & COMBOS ================= -->
+  <section class="plans-section container" id="especializacao">
+    <h2 class="section-title">Especializações &amp; <span>Combos</span></h2>
+    <div class="plans-grid">
       
-      <!-- Especialização de Levítico -->
-      <div class="plan-card levitico-destaque">
-        <span class="plan-badge green">Especialização Completa</span>
+      <!-- Especialização Levítico -->
+      <div class="plan-box levitico">
         <div>
+          <span class="plan-tag green">Especialização Completa</span>
           <h3>Especialização no Livro de Levítico</h3>
-          <div class="plan-price green-text">R$ 39,99 <small>taxa única</small></div>
-          <p class="plan-desc">Curso aprofundado com 4 aulas sobre o Livro de Levítico, santidade, sacerdócio e contexto bíblico. Acesso vitalício e Certificado Oficial exclusivo.</p>
+          <div class="plan-value green-txt">R$ 39,99 <small>taxa única</small></div>
+          <p class="plan-info">
+            Curso aprofundado com 4 aulas sobre o Livro de Levítico, santidade, sacerdócio e contexto bíblico. Acesso vitalício e Certificado Oficial exclusivo.
+          </p>
         </div>
-        <button type="button" class="btn-buy-card" style="background:#25d366; color:#06210f;" onclick="abrirCheckoutAula(4)">
+        <button type="button" class="btn-card-pix" style="background:#25d366; color:#06210f;" onclick="abrirCheckoutAula(4)">
           ⚡ GERAR PIX • R$ 39,99
         </button>
       </div>
 
-      <!-- Combo Black Friday -->
-      <div class="plan-card featured">
-        <span class="plan-badge">Destaque • Black Friday</span>
+      <!-- Combo Espírito Santo -->
+      <div class="plan-box highlight">
         <div>
+          <span class="plan-tag">Destaque • Black Friday</span>
           <h3>Combo 3 Aulas (Espírito Santo)</h3>
-          <div class="plan-price">R$ 39,99 <small>taxa única</small></div>
-          <p class="plan-desc">Oferta de Black Friday: pacote completo com as <strong>3 Fases do Espírito Santo</strong> (Aulas 1, 2 e 3) integradas com desconto especial e Certificado Oficial.</p>
+          <div class="plan-value">R$ 39,99 <small>taxa única</small></div>
+          <p class="plan-info">
+            Oferta de Black Friday: pacote completo com as <strong>3 Fases do Espírito Santo</strong> (Aulas 1, 2 e 3) integradas com desconto especial e Certificado Oficial.
+          </p>
         </div>
-        <button type="button" class="btn-buy-card" onclick="abrirCheckoutPlano('combo')">
+        <button type="button" class="btn-card-pix" onclick="abrirCheckoutPlano('combo')">
           ⚡ GERAR PIX • R$ 39,99
         </button>
       </div>
 
       <!-- Mensalidade -->
-      <div class="plan-card">
+      <div class="plan-box">
         <div>
+          <span class="plan-tag">Acesso Total</span>
           <h3>Acesso Completo Mensal</h3>
-          <div class="plan-price">R$ 49,99 <small>/ mês (mensalidade)</small></div>
-          <p class="plan-desc">Acesso irrestrito a todos os temas do instituto e a todas as novas aulas semanais publicadas enquanto mantiver a mensalidade ativa.</p>
+          <div class="plan-value">R$ 49,99 <small>/ mês</small></div>
+          <p class="plan-info">
+            Acesso irrestrito a todos os temas do instituto e a todas as novas aulas semanais publicadas enquanto mantiver a mensalidade ativa.
+          </p>
         </div>
-        <button type="button" class="btn-outline" onclick="abrirCheckoutPlano('mensal')">
+        <button type="button" class="btn-card-pix" style="background:rgba(157,78,221,0.18); border:1px solid var(--purple-neon); color:#ffffff;" onclick="abrirCheckoutPlano('mensal')">
           ⚡ GERAR PIX • R$ 49,99 / MÊS
         </button>
       </div>
+
     </div>
   </section>
 
-  <!-- SEÇÃO DE DESBLOQUEIO DE ACESSO -->
+  <!-- ================= SEÇÃO DE DESBLOQUEIO ================= -->
   <section class="unlock-section container" id="desbloqueio">
-    <div class="unlock-box">
-      <div style="text-align: center; margin-bottom: 20px;">
+    <div class="unlock-card">
+      <div style="text-align:center; margin-bottom: 20px;">
         <span class="hero-badge" style="margin-bottom: 8px;">Área de Desbloqueio</span>
-        <h2 style="font-size: 1.6rem; color: #ffffff;">Já realizou o pagamento?</h2>
-        <p style="font-size: 0.92rem; color: var(--text-muted); margin-top: 6px; line-height: 1.6;">
+        <h3 style="font-size:1.55rem; color:#ffffff;">Já realizou o pagamento?</h3>
+        <p style="font-size:0.92rem; color:var(--text-muted); margin-top:6px; line-height: 1.6;">
           Informe o seu CPF e a <strong>Chave de Acesso Exclusiva</strong> que o Pastor Dhieyson Kim enviou no seu WhatsApp após a confirmação do pagamento.
         </p>
       </div>
 
-      <label class="field-label" for="ativar-cpf-input">Seu CPF (o mesmo informado no WhatsApp)</label>
-      <input type="text" id="ativar-cpf-input" class="field-input" placeholder="Ex.: 123.456.789-00" maxlength="14" oninput="mascaraCPF(this)">
+      <label class="field-lbl" for="ativar-cpf-input">Seu CPF (o mesmo informado no WhatsApp)</label>
+      <input type="text" id="ativar-cpf-input" class="field-box" placeholder="Ex.: 123.456.789-00" maxlength="14" oninput="mascaraCPF(this)">
 
-      <label class="field-label" for="ativar-codigo-input">Chave de Acesso recebida no WhatsApp</label>
-      <input type="text" id="ativar-codigo-input" class="field-input" placeholder="Ex.: 123-DKLEV-00 ou 123-DK19-00">
+      <label class="field-lbl" for="ativar-codigo-input">Chave de Acesso recebida no WhatsApp</label>
+      <input type="text" id="ativar-codigo-input" class="field-box" placeholder="Ex.: 123-DKLEV-00 ou 123-DK19-00">
 
-      <button type="button" class="btn-pill" style="max-width:100%;" onclick="confirmarChaveEAbrirAulas()">
+      <button type="button" class="btn-card-pix" style="width:100%; padding:14px;" onclick="confirmarChaveEAbrirAulas()">
         DESBLOQUEAR E ABRIR MINHAS AULAS
       </button>
     </div>
   </section>
 
-  <!-- SOBRE O PASTOR -->
-  <section class="about-section container" id="pastor">
-    <div class="about-layout">
-      <div class="about-photo-col">
-        <div class="pastor-photo-wrap">
-          <img src="pastor.jpg" alt="Pastor Dhieyson Kim" onerror="this.style.display='none'; document.getElementById('foto-aviso').style.display='block';">
-          <div id="foto-aviso" style="display:none; color:#d7a8ff; font-size:0.8rem; text-align:center; padding:30px 10px;">pastor.jpg</div>
-        </div>
-      </div>
-      <div class="about-text-col">
-        <span class="about-badge">Direção &amp; Ensino Teológico</span>
-        <h2 class="about-title">Pastor Dhieyson Kim <span>Compromisso e Fidelidade às Escrituras</span></h2>
-        <p class="about-desc">
-          O <strong>Pastor Dhieyson Kim</strong> é escritor e teólogo dedicado à expansão do Reino de Deus. Casado há 15 anos com a missionária Rafaela Cristina — com quem compartilha uma história de duas décadas —, é pai de duas filhas.
-        </p>
-        <p class="about-desc">
-          Bacharel e mestre em Teologia com especialização em Exegese e Análise Textual, busca contribuir para o crescimento espiritual da Igreja por meio do ensino bíblico fundamentado, da reflexão teológica e da exposição fiel das Escrituras Sagradas.
-        </p>
-        <div class="about-pills">
-          <span class="about-pill-item">Estudo Versículo por Versículo</span>
-          <span class="about-pill-item">Exegese e Análise Textual</span>
-          <span class="about-pill-item">Certificado Incluso</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PÁGINA DO ALUNO -->
+  <!-- ================= PÁGINA DO ALUNO ================= -->
   <section id="pagina-aluno" class="aluno-page container">
-    <div class="aluno-topbar">
-      <button type="button" class="aluno-btn-voltar" onclick="voltarParaInicio()">← Voltar ao Início</button>
-      <button type="button" class="aluno-btn-voltar" onclick="sairDaAreaAluno()">Sair do Acesso</button>
+    <div class="aluno-bar">
+      <button type="button" class="btn-aluno-nav" onclick="voltarParaInicio()">← Voltar ao Início</button>
+      <button type="button" class="btn-aluno-nav" onclick="sairDaAreaAluno()">Sair do Acesso</button>
     </div>
-    <div class="aluno-status-card">
-      <h2>Minhas Aulas Liberadas</h2>
-      <p id="aluno-info-plano"></p>
+
+    <div class="aluno-card">
+      <h2 style="font-size:1.3rem; margin-bottom:4px;">Minhas Aulas Liberadas</h2>
+      <p id="aluno-info-plano" style="font-size:0.88rem; color:var(--purple-light);"></p>
     </div>
-    <div id="aluno-player-titulo" class="aluno-player-titulo"></div>
+
+    <div id="aluno-player-titulo" style="max-width:680px; margin:0 auto 10px; font-size:1.05rem; font-weight:700; color:#ffffff;"></div>
     <div class="video-box" id="aluno-player-box"></div>
     <div class="theme-filters" id="aluno-filtros-temas"></div>
     <div class="aluno-playlist" id="aluno-lista-videos"></div>
 
-    <div class="aluno-cert-card" id="area-certificado-aluno">
-      <div style="text-align: center; margin-bottom: 18px;">
-        <span class="hero-badge" style="margin-bottom:8px;">Exclusivo para Alunos</span>
-        <h3 style="font-size: 1.45rem; color: #ffffff;">Certificado Oficial de Acesso</h3>
-        <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 6px;">Informe seu nome completo para emitir e baixar o certificado registrado com o seu CPF.</p>
-      </div>
-      <label class="field-label" for="cert-nome">Nome completo do(a) aluno(a)</label>
-      <input type="text" id="cert-nome" class="field-input" placeholder="Ex.: Maria Aparecida Silva">
-      <div id="cert-preview" class="cert-preview"></div>
+    <div class="aluno-card" id="area-certificado-aluno" style="margin-top:30px; text-align:center;">
+      <h3 style="font-size:1.45rem; color:#ffffff; margin-bottom:6px;">Certificado Oficial de Acesso</h3>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:16px;">
+        Informe seu nome completo para emitir e baixar o certificado registrado com o seu CPF.
+      </p>
+      <input type="text" id="cert-nome" class="field-box" placeholder="Ex.: Maria Aparecida Silva" style="margin-bottom:12px;">
+      <div id="cert-preview" style="display:none; background:linear-gradient(135deg, #21113b 0%, #0d0d14 100%); border:2px solid var(--purple-light); padding:20px; border-radius:14px; margin-bottom:14px;"></div>
       <div style="display:flex; flex-direction:column; gap:10px;">
-        <button type="button" class="btn-pill" style="max-width:100%;" onclick="gerarCertificadoAluno()">GERAR MEU CERTIFICADO</button>
-        <button type="button" id="btn-baixar-pdf" class="btn-outline" style="display:none;" onclick="baixarCertificadoPDF()">BAIXAR / IMPRIMIR CERTIFICADO (PDF)</button>
+        <button type="button" class="btn-card-pix" onclick="gerarCertificadoAluno()">GERAR MEU CERTIFICADO</button>
+        <button type="button" id="btn-baixar-pdf" class="btn-aluno-nav" style="display:none;" onclick="baixarCertificadoPDF()">BAIXAR / IMPRIMIR CERTIFICADO (PDF)</button>
       </div>
     </div>
   </section>
 
-  <!-- MODAL DE CHECKOUT DIRETO -->
+  <!-- ================= MODAL PIX COM DADOS CORRETOS ================= -->
   <div class="modal-overlay" id="checkout-modal">
-    <div class="modal-content">
-      <button type="button" class="modal-close" onclick="fecharModalCheckout()">✕</button>
-      
+    <div class="modal-card">
+      <button type="button" class="modal-close-btn" onclick="fecharModalCheckout()">✕</button>
+
       <div class="modal-header">
-        <span class="hero-badge" id="modal-badge">Pagamento Seguro</span>
-        <h3 id="modal-item-titulo">Liberar Aula</h3>
-        <div class="modal-price-badge" id="modal-item-preco">R$ 19,99</div>
-        <p id="modal-item-desc">Acesso vitalício + Certificado Oficial de Conclusão</p>
+        <span class="hero-badge" style="margin-bottom:6px;">Pagamento Seguro</span>
+        <div class="modal-title" id="modal-item-titulo">Liberar Aula</div>
+        <div class="modal-price" id="modal-item-preco">R$ 19,99</div>
+        <p style="font-size:0.86rem; color:var(--purple-light);" id="modal-item-desc">Acesso vitalício + Certificado Oficial</p>
       </div>
 
-      <!-- PASSO 1: PIX -->
-      <div class="modal-step-box">
-        <div class="modal-step-title">1. Faça o PIX de qualquer banco</div>
-        <div class="qr-wrapper">
-          <img src="qrcode-pix.png" alt="QR Code PIX Pastor Dhieyson Kim" onerror="this.style.display='none'; document.getElementById('qr-modal-aviso').style.display='block';">
-          <div id="qr-modal-aviso" style="display:none; color:#222; font-size:0.8rem; font-weight:bold; text-align:center;">qrcode-pix.png</div>
+      <div class="modal-block">
+        <div class="modal-block-lbl">1. Faça o PIX de qualquer banco</div>
+        <div class="qr-frame">
+          <img src="qrcode-pix.png" alt="QR Code PIX" onerror="this.style.display='none'; document.getElementById('qr-modal-aviso').style.display='block';">
+          <div id="qr-modal-aviso" style="display:none; color:#111; font-size:0.8rem; font-weight:bold; text-align:center;">qrcode-pix.png</div>
         </div>
-        <div class="copy-box" id="modal-chave-pix">
-          <strong>Chave PIX (Celular):</strong> 16982073310<br>
-          <small style="color:#b8b8c7;">Titular: Pastor Dhieyson Kim</small>
+
+        <div class="pix-data-box" id="modal-chave-pix">
+          <strong>Chave PIX (Celular):</strong> 3899805-8931<br>
+          <small style="color:var(--purple-light); display:block; margin-top:4px;">Favorecida: Rafaela Cristina da Silva Flávio Alves</small>
         </div>
-        <button type="button" class="btn-outline" style="width:100%;" onclick="copiarChavePix()">COPIAR CHAVE PIX</button>
+
+        <button type="button" class="btn-aluno-nav" style="width:100%; border-color:var(--purple-main); color:#ffffff; background:rgba(157,78,221,0.12);" onclick="copiarChavePix()">
+          COPIAR CHAVE PIX (3899805-8931)
+        </button>
       </div>
 
-      <!-- PASSO 2: WHATSAPP -->
-      <div class="modal-step-box">
-        <div class="modal-step-title">2. Envie o comprovante com seu CPF</div>
+      <div class="modal-block">
+        <div class="modal-block-lbl">2. Envie o comprovante com seu CPF</div>
         <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:12px;">
-          Após pagar, envie o comprovante no WhatsApp do Pastor. Ele enviará a sua chave de acesso em instantes.
+          Após pagar, envie o comprovante no WhatsApp. O Pastor enviará a sua Chave de Acesso exclusiva.
         </p>
-        <button type="button" class="btn-assistir-direto" style="width:100%;" onclick="enviarComprovanteModalWhatsApp()">
+        <button type="button" class="btn-watch-open" style="width:100%;" onclick="enviarComprovanteModalWhatsApp()">
           JÁ FIZ O PIX • ENVIAR NO WHATSAPP ↗
         </button>
       </div>
 
-      <div style="text-align: center; margin-top: 14px;">
+      <div style="text-align: center; margin-top: 10px;">
         <a href="#desbloqueio" onclick="fecharModalCheckout()" style="color:var(--purple-light); font-size:0.86rem; text-decoration:underline;">
           Já recebeu a sua Chave de Acesso? Clique aqui para desbloquear.
         </a>
@@ -565,24 +1232,30 @@
     </div>
   </div>
 
-  <footer class="container">
-    © <span id="ano-atual"></span> Instituto Teológico Getsêmani • Pastor Dhieyson Kim. Todos os direitos reservados.
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-brand">
+        <div class="brand-symbol">DK</div>
+        <span class="brand-name">Instituto Teológico Getsêmani</span>
+      </div>
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-top:6px;">
+        © <span id="ano-atual"></span> Direção e Docência: Pastor Dhieyson Kim. Todos os direitos reservados.
+      </p>
+    </div>
   </footer>
 
-  <a id="wa-float-link" href="#" target="_blank" class="wa-float">WhatsApp</a>
+  <a id="wa-float-link" href="#" target="_blank" class="wa-floating">WhatsApp</a>
 
-  <!-- JAVASCRIPT CORRIGIDO E SEM FALHAS -->
+  <!-- ================= JAVASCRIPT ================= -->
   <script>
     const CONFIG = {
       whatsapp: "553898435341",
-      videoApresentacaoYoutube: "https://youtu.be/GfwWzklFl3U",
-      chavePix: "3899805-8931",
+      videoApresentacaoYoutube: "https://youtu.be/kZPMJHxzaBs",
+      chavePix: "38998058931",
+      chavePixExibicao: "3899805-8931",
       nomeRecebedorPix: "Rafaela Cristina da Silva Flávio Alves",
       banco: "CAIXA Econômica Federal (104)",
-      agencia: "3880",
-      conta: "945546566-9",
-      titular: "Rafaela Cristina da Silva Flávio Alves",
-      cpfCnpj: "xxx.xxx.xxx-xx",
       diasMensal: 30
     };
 
@@ -595,7 +1268,7 @@
         preco: "19,99",
         aulasQtd: "3 AULAS",
         youtubeUrl: "https://youtu.be/vNzErHKiuhc",
-        tags: ["Espírito Santo", "gênesis", "pentateuco", "história"]
+        tags: ["espírito santo", "gênesis", "pentateuco", "história"]
       },
       {
         id: 2,
@@ -604,7 +1277,7 @@
         preco: "19,99",
         aulasQtd: "2 AULAS",
         youtubeUrl: "https://youtu.be/H3NYd1iCMQU",
-        tags: ["Espírito Santo", "gênesis", "pentateuco", "história"]
+        tags: ["espírito santo", "gênesis", "pentateuco", "história"]
       },
       {
         id: 3,
@@ -613,7 +1286,7 @@
         preco: "19,99",
         aulasQtd: "3 AULAS",
         youtubeUrl: "https://youtu.be/olKo6Y5UBns",
-        tags: ["Espírito Santo", "gênesis", "pentateuco", "história"]
+        tags: ["espírito santo", "gênesis", "pentateuco", "história"]
       },
       {
         id: 4,
@@ -639,7 +1312,7 @@
         tema: "Liderança",
         preco: "19,99",
         aulasQtd: "1 AULA",
-        youtubeUrl: "https://youtu.be/988GEn9HIAo",
+        youtubeUrl: "https://youtu.be/pElMbVL8PbE",
         tags: ["liderança", "ministério", "igreja", "serviço", "chamado"]
       },
       {
@@ -687,7 +1360,7 @@
       const ytId = extrairIdYoutube(urlYoutube);
       const linkDireto = montarUrlDiretaYoutube(urlYoutube);
       if (!ytId) {
-        return `<div class="video-cover"><div class="video-cover-header"><strong>${titulo}</strong><span>${subtitulo}</span></div><div style="color:#d7a8ff;font-size:0.86rem;margin-top:24px;">Link pendente</div></div>`;
+        return `<div class="video-cover"><div class="video-cover-header"><strong>${titulo}</strong><span>${subtitulo}</span></div><div style="color:var(--purple-light);font-size:0.86rem;margin-top:24px;">Vídeo em atualização</div></div>`;
       }
       const fundo = `linear-gradient(180deg, rgba(12,10,20,0.75) 0%, rgba(12,10,20,0.35) 50%, rgba(12,10,20,0.82) 100%), url('https://img.youtube.com/vi/${ytId}/hqdefault.jpg') center/cover no-repeat`;
       return `
@@ -701,13 +1374,12 @@
 
     function inicializarSite() {
       document.getElementById("ano-atual").textContent = new Date().getFullYear();
-      document.getElementById("hero-video-container").innerHTML = montarCardDiretoYoutube(
+      document.getElementById("hero-video-box").innerHTML = montarCardDiretoYoutube(
         CONFIG.videoApresentacaoYoutube, "INSTITUTO TEOLÓGICO GETSÊMANI", "Pastor Dhieyson Kim"
       );
       document.getElementById("wa-float-link").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Olá, Pastor Dhieyson Kim! Gostaria de informações sobre o Instituto Teológico Getsêmani.")}`;
-      
+
       alunoLogado = carregarSessaoAluno();
-      atualizarBannerCatalogo();
       renderizarFiltrosTemas();
       renderizarAulas();
     }
@@ -716,22 +1388,6 @@
       if (!alunoLogado) return false;
       if (alunoLogado.plano === "mensal") return true;
       return Array.isArray(alunoLogado.idsLiberados) && alunoLogado.idsLiberados.includes(id);
-    }
-
-    function atualizarBannerCatalogo() {
-      const banner = document.getElementById("banner-status-catalogo");
-      if (!banner) return;
-      if (alunoLogado) {
-        banner.innerHTML = `<span style="color:#8bf5b0;">✅ Acesso ativo (CPF: ${alunoLogado.cpf})!</span><button type="button" onclick="entrarNaPaginaAluno()">ABRIR MINHAS AULAS</button>`;
-      } else {
-        banner.innerHTML = `<span>Já efetuou o pagamento e recebeu sua chave de acesso?</span><button type="button" onclick="irParaAtivacao()">ATIVAR MINHA AULA</button>`;
-      }
-    }
-
-    function irParaAtivacao() {
-      voltarParaInicio();
-      document.getElementById("desbloqueio").scrollIntoView({ behavior: "smooth" });
-      setTimeout(() => document.getElementById("ativar-cpf-input").focus(), 400);
     }
 
     function renderizarFiltrosTemas() {
@@ -756,7 +1412,7 @@
       });
 
       if (filtradas.length === 0) {
-        container.innerHTML = `<p class="empty-msg">Nenhuma aula encontrada para a busca realizada.</p>`;
+        container.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:30px 0; grid-column:1/-1;">Nenhum estudo encontrado.</p>`;
         return;
       }
 
@@ -770,34 +1426,34 @@
         let botaoAcao = "";
         if (liberada) {
           botaoAcao = linkDireto
-            ? `<a href="${linkDireto}" target="_blank" rel="noopener noreferrer" class="btn-assistir-direto">▶ ASSISTIR NO YOUTUBE ↗</a>`
-            : `<button type="button" class="btn-assistir-direto" onclick="abrirAulaNaAreaAluno(${aula.id})">▶ ABRIR EM MINHAS AULAS</button>`;
+            ? `<a href="${linkDireto}" target="_blank" rel="noopener noreferrer" class="btn-watch-open">▶ ASSISTIR NO YOUTUBE</a>`
+            : `<button type="button" class="btn-watch-open" onclick="abrirAulaNaAreaAluno(${aula.id})">▶ ABRIR MINHA AULA</button>`;
         } else {
-          botaoAcao = `<button type="button" class="btn-buy-card" onclick="abrirCheckoutAula(${aula.id})">⚡ GERAR PIX • R$ ${precoAula}</button>`;
+          botaoAcao = `<button type="button" class="btn-card-pix" onclick="abrirCheckoutAula(${aula.id})">⚡ GERAR PIX • R$ ${precoAula}</button>`;
         }
 
-        const thumbConteudo = ytId
-          ? `<img src="https://img.youtube.com/vi/${ytId}/hqdefault.jpg" alt="${aula.titulo}" loading="lazy"><div class="course-thumb-overlay"><div class="course-thumb-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="#ffffff"><path d="M8 5v14l11-7z"/></svg></div></div>`
-          : `<div style="color:var(--purple-light); font-size:0.8rem;">Vídeo em breve</div>`;
+        const thumbImg = ytId
+          ? `<img src="https://img.youtube.com/vi/${ytId}/hqdefault.jpg" alt="${aula.titulo}" loading="lazy"><div class="course-thumb-mask"><div class="course-thumb-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="#ffffff"><path d="M8 5v14l11-7z"/></svg></div></div>`
+          : `<div style="color:var(--purple-light); font-size:0.8rem; display:flex; align-items:center; justify-content:center; height:100%;">Estudo Disponível</div>`;
 
         return `
-          <article class="course-item">
+          <article class="course-card">
             <div>
-              <div class="course-top-bar">
-                <span class="course-number">${num}</span>
-                <span class="badge-status ${liberada ? "badge-liberada" : "badge-bloqueada"}">${liberada ? "🔓 LIBERADA" : "🔒 CONTEÚDO PAGO"}</span>
+              <div class="course-card-top">
+                <span class="course-idx">${num}</span>
+                <span class="course-badge ${liberada ? "badge-open" : "badge-locked"}">${liberada ? "🔓 LIBERADA" : "🔒 CONTEÚDO PAGO"}</span>
               </div>
-              <div class="course-thumb-box" onclick="${liberada ? `abrirAulaNaAreaAluno(${aula.id})` : `abrirCheckoutAula(${aula.id})`}" style="cursor:pointer;">
-                ${thumbConteudo}
+              <div class="course-thumb-wrap" onclick="${liberada ? `abrirAulaNaAreaAluno(${aula.id})` : `abrirCheckoutAula(${aula.id})`}">
+                ${thumbImg}
               </div>
-              <h3 class="course-title">${aula.titulo}</h3>
-              <ul class="course-meta">
-                <li>• TEMA: ${aula.tema}</li>
+              <h3 class="course-heading">${aula.titulo}</h3>
+              <ul class="course-details">
+                <li>• MÓDULO: ${aula.tema}</li>
                 <li>• ${aula.aulasQtd}</li>
                 <li>• CERTIFICADO INCLUSO</li>
               </ul>
             </div>
-            <div class="course-actions">
+            <div>
               ${botaoAcao}
             </div>
           </article>
@@ -805,7 +1461,7 @@
       }).join("");
     }
 
-    /* CHECKOUT DIRETO / MODAL */
+    /* ================= CHECKOUT MODAL ================= */
     function abrirCheckoutAula(id) {
       const aula = AULAS.find((a) => a.id === id);
       if (!aula) return;
@@ -816,7 +1472,7 @@
           id: 4,
           titulo: "Especialização no Livro de Levítico",
           preco: "R$ 39,99",
-          desc: "Acesso vitalício ao curso completo de Levítico (4 aulas) + Certificado Oficial de Especialização."
+          desc: "Curso Completo de Levítico (4 Aulas) + Certificado Oficial de Especialização."
         };
       } else {
         itemSelecionadoCheckout = {
@@ -835,7 +1491,7 @@
         itemSelecionadoCheckout = {
           tipo: "combo",
           id: [1, 2, 3],
-          titulo: "Combo Black Friday (3 Aulas)",
+          titulo: "Combo 3 Aulas (Espírito Santo)",
           preco: "R$ 39,99",
           desc: "Acesso permanente às 3 Fases do Espírito Santo (Aulas 1, 2 e 3) + Certificado."
         };
@@ -856,6 +1512,10 @@
       document.getElementById("modal-item-titulo").textContent = itemSelecionadoCheckout.titulo;
       document.getElementById("modal-item-preco").textContent = itemSelecionadoCheckout.preco;
       document.getElementById("modal-item-desc").textContent = itemSelecionadoCheckout.desc;
+      document.getElementById("modal-chave-pix").innerHTML = `
+        <strong>Chave PIX (Celular):</strong> ${CONFIG.chavePixExibicao}<br>
+        <small style="color:var(--purple-light); display:block; margin-top:4px;">Favorecida: ${CONFIG.nomeRecebedorPix}</small>
+      `;
       document.getElementById("checkout-modal").classList.add("active");
     }
 
@@ -865,19 +1525,19 @@
 
     function copiarChavePix() {
       navigator.clipboard.writeText(CONFIG.chavePix).then(() => {
-        alert("Chave PIX (16982073310) copiada! Cole no aplicativo do seu banco.");
+        alert("Chave PIX (" + CONFIG.chavePixExibicao + ") copiada! Cole no aplicativo do seu banco.");
       }).catch(() => {
-        prompt("Copie a chave PIX:", CONFIG.chavePix);
+        prompt("Copie a chave PIX:", CONFIG.chavePixExibicao);
       });
     }
 
     function enviarComprovanteModalWhatsApp() {
       if (!itemSelecionadoCheckout) return;
-      const msg = `Olá, Pastor Dhieyson Kim! Acabei de realizar o pagamento via PIX para o Instituto Teológico Getsêmani.\n\n*Item escolhido:* ${itemSelecionadoCheckout.titulo} (${itemSelecionadoCheckout.preco})\n\nSeguem o comprovante de pagamento e o meu CPF para emissão da minha Chave de Acesso:`;
+      const msg = `Olá, Pastor Dhieyson Kim! Acabei de realizar o pagamento via PIX para o Instituto Teológico Getsêmani.\n\n*Item escolhido:* ${itemSelecionadoCheckout.titulo} (${itemSelecionadoCheckout.preco})\n*Favorecida:* ${CONFIG.nomeRecebedorPix}\n\nSeguem em anexo o comprovante e o meu CPF para emissão da minha Chave de Acesso:`;
       window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
-    /* CONFIRMAÇÃO DE CHAVE DE ACESSO + CPF */
+    /* ================= VALIDAÇÃO DE CHAVE ================= */
     function confirmarChaveEAbrirAulas() {
       const cpfBruto = document.getElementById("ativar-cpf-input").value;
       const cpfLimpo = cpfBruto.replace(/\D/g, "");
@@ -899,7 +1559,7 @@
       let dias = 0;
       let idsLiberar = [];
 
-      // 1. Chave de Levítico (R$ 39,99) -> Libera especificamente a aula 4
+      // 1. Levítico (R$ 39,99) -> Aula 4
       if (
         cod === `${p3}-DKLEV-${u2}` || cod === `${p3}DKLEV${u2}` ||
         cod === `${p3}-DK39L-${u2}` || cod === `${p3}DK39L${u2}` ||
@@ -908,7 +1568,7 @@
         planoValidado = "levitico";
         idsLiberar = [4];
       }
-      // 2. Chave do Combo Black Friday (R$ 39,99) -> Libera Aulas 1, 2 e 3 (Espírito Santo)
+      // 2. Combo Espírito Santo (R$ 39,99) -> Aulas 1, 2 e 3
       else if (
         cod === `${p3}-DK39-${u2}` || cod === `${p3}DK39${u2}` ||
         cod === `${p3}-DKBF-${u2}` || cod === `${p3}DKBF${u2}` ||
@@ -917,7 +1577,7 @@
         planoValidado = "combo";
         idsLiberar = [1, 2, 3];
       }
-      // 3. Chave Avulsa (R$ 19,99)
+      // 3. Avulsa (R$ 19,99)
       else if (
         cod === `${p3}-DK19-${u2}` || cod === `${p3}DK19${u2}` || cod === "DK-19"
       ) {
@@ -926,7 +1586,7 @@
           ? [itemSelecionadoCheckout.id]
           : [1, 2, 3, 5, 6, 7];
       }
-      // 4. Chave Mensal (R$ 49,99 / mês)
+      // 4. Mensal (R$ 49,99 / mês)
       else if (
         cod === `${p3}-DK49-${u2}` || cod === `${p3}DK49${u2}` ||
         cod === `${p3}-DKMENSAL-${u2}` || cod === `${p3}DKMENSAL${u2}` ||
@@ -955,7 +1615,6 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(alunoLogado));
       document.getElementById("ativar-codigo-input").value = "";
       document.getElementById("ativar-cpf-input").value = "";
-      atualizarBannerCatalogo();
       renderizarAulas();
       entrarNaPaginaAluno();
     }
@@ -967,7 +1626,7 @@
         const d = JSON.parse(salvo);
         if (d.expiraEm && Date.now() > d.expiraEm) {
           localStorage.removeItem(STORAGE_KEY);
-          alert("O período da sua assinatura mensal expirou. Renove pelo WhatsApp para continuar os seus estudos.");
+          alert("O período da sua assinatura mensal expirou. Renove pelo WhatsApp.");
           return null;
         }
         return d;
@@ -982,7 +1641,7 @@
       if (!alunoLogado) {
         voltarParaInicio();
         alert("Para acessar seus vídeos, informe seu CPF e a Chave de Acesso na seção de desbloqueio.");
-        irParaAtivacao();
+        document.getElementById("desbloqueio").scrollIntoView({ behavior: "smooth" });
         return;
       }
       entrarNaPaginaAluno();
@@ -1009,7 +1668,6 @@
       alunoLogado = null;
       videoTocandoId = null;
       voltarParaInicio();
-      atualizarBannerCatalogo();
       renderizarAulas();
     }
 
@@ -1046,12 +1704,12 @@
       document.getElementById("aluno-lista-videos").innerHTML = filtradas.map((aula) => {
         const link = montarUrlDiretaYoutube(aula.youtubeUrl);
         return `
-          <a href="${link}" target="_blank" rel="noopener noreferrer" class="aluno-video-item ${aula.id === videoTocandoId ? "tocando" : ""}" onclick="videoTocandoId=${aula.id}; renderizarPaginaAluno();">
+          <a href="${link}" target="_blank" rel="noopener noreferrer" class="aluno-item ${aula.id === videoTocandoId ? "tocando" : ""}" onclick="videoTocandoId=${aula.id}; renderizarPaginaAluno();">
             <div>
-              <strong>${aula.titulo}</strong>
-              <small>Tema: ${aula.tema}</small>
+              <strong style="display:block; font-size:0.95rem;">${aula.titulo}</strong>
+              <small style="color:var(--purple-light); font-size:0.76rem;">Tema: ${aula.tema}</small>
             </div>
-            <span class="aluno-play-badge">▶ YOUTUBE ↗</span>
+            <span style="color:#6ef09c; font-weight:800; font-size:0.8rem;">▶ YOUTUBE ↗</span>
           </a>
         `;
       }).join("");
@@ -1059,7 +1717,7 @@
       if (videoTocandoId) {
         const aulaAtual = AULAS.find((a) => a.id === videoTocandoId);
         if (aulaAtual) {
-          document.getElementById("aluno-player-titulo").textContent = `Aula selecionada: ${aulaAtual.titulo}`;
+          document.getElementById("aluno-player-titulo").textContent = `Aula em Estudo: ${aulaAtual.titulo}`;
           document.getElementById("aluno-player-box").innerHTML = montarCardDiretoYoutube(aulaAtual.youtubeUrl, aulaAtual.titulo, `Tema: ${aulaAtual.tema}`);
         }
       }
@@ -1090,10 +1748,10 @@
       const prev = document.getElementById("cert-preview");
       prev.style.display = "block";
       prev.innerHTML = `
-        <div style="font-size:0.74rem;letter-spacing:2px;color:#d7a8ff;font-weight:700;">INSTITUTO TEOLÓGICO GETSÊMANI • PR. DHIEYSON KIM</div>
-        <h3 style="margin:8px 0 4px;font-size:1.15rem;">CERTIFICADO DE ACESSO</h3>
+        <div style="font-size:0.74rem;letter-spacing:2px;color:var(--purple-light);font-weight:700;">INSTITUTO TEOLÓGICO GETSÊMANI • PR. DHIEYSON KIM</div>
+        <h3 style="margin:8px 0 4px;font-size:1.15rem;color:#ffffff;">CERTIFICADO DE ACESSO</h3>
         <p style="font-size:0.84rem;color:#b8b8c7;">Certificamos o acesso oficial de</p>
-        <div style="font-size:1.25rem;font-weight:800;margin:6px 0;">${nome}</div>
+        <div style="font-size:1.25rem;font-weight:800;margin:6px 0;color:var(--purple-light);">${nome}</div>
         <p style="font-size:0.82rem;color:#d7a8ff;margin-bottom:8px;"><strong>CPF:</strong> ${cpfAluno}</p>
         <p style="font-size:0.82rem;color:#e4e4f0;margin:8px 0;"><strong>Conteúdo liberado:</strong> ${aulasTexto}</p>
         <div style="font-size:0.74rem;color:#94a3b8;margin-top:10px;">Emitido em ${dataHoje} • Autenticação: ${protocolo}</div>
@@ -1112,16 +1770,16 @@
           <meta charset="UTF-8"><title>Certificado - ${nome}</title>
           <style>
             @page { size: landscape; margin: 12mm; }
-            body { margin: 0; font-family: Arial, sans-serif; background: #0b0b10; color: #fff; display: flex; align-items: center; justify-content: center; min-height: 100vh; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            .cert { width: 920px; padding: 48px 56px; text-align: center; background: linear-gradient(135deg, #21113b 0%, #0b0b10 100%); border: 4px solid #c77dff; border-radius: 18px; box-sizing: border-box; }
+            body { margin: 0; font-family: Arial, sans-serif; background: #060608; color: #fff; display: flex; align-items: center; justify-content: center; min-height: 100vh; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .cert { width: 920px; padding: 48px 56px; text-align: center; background: linear-gradient(135deg, #1b102c 0%, #060608 100%); border: 3px solid #b565f7; border-radius: 14px; box-sizing: border-box; }
             .marca { letter-spacing: 3px; color: #d7a8ff; font-size: 14px; font-weight: bold; }
-            h1 { font-size: 38px; margin: 16px 0 8px; }
-            .sub { color: #cbd5e1; font-size: 16px; margin: 12px 0 4px; }
-            .nome { font-size: 34px; font-weight: bold; color: #fff; border-bottom: 2px solid #9d4edd; display: inline-block; padding: 6px 28px; margin: 10px 0 6px; }
-            .cpf-doc { font-size: 15px; color: #d7a8ff; font-weight: bold; margin-bottom: 16px; }
-            .aulas { font-size: 16px; color: #e2e8f0; max-width: 740px; margin: 0 auto 32px; line-height: 1.5; }
-            .rodape { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(215,168,255,0.3); font-size: 13px; color: #cbd5e1; }
-            .assinatura strong { display: block; color: #fff; font-size: 16px; margin-bottom: 2px; }
+            h1 { font-size: 36px; margin: 16px 0 8px; }
+            .sub { color: #cbd5e1; font-size: 15px; margin: 12px 0 4px; }
+            .nome { font-size: 32px; font-weight: bold; color: #d7a8ff; border-bottom: 2px solid #9d4edd; display: inline-block; padding: 6px 28px; margin: 10px 0 6px; }
+            .cpf-doc { font-size: 14px; color: #b8b8c7; margin-bottom: 14px; }
+            .aulas { font-size: 15px; color: #e2e8f0; max-width: 740px; margin: 0 auto 30px; line-height: 1.5; }
+            .rodape { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(181,101,247,0.3); font-size: 12px; color: #cbd5e1; }
+            .assinatura strong { display: block; color: #fff; font-size: 15px; margin-bottom: 2px; }
           </style>
         </head>
         <body>
@@ -1134,7 +1792,7 @@
             <div class="aulas"><strong>Curso / Conteúdo:</strong><br>${aulasTexto}</div>
             <div class="rodape">
               <div>Data de emissão: <strong>${dataHoje}</strong></div>
-              <div class="assinatura"><strong>Pastor Dhieyson Kim</strong>Direção e Ensino Teológico</div>
+              <div class="assinatura"><strong>Pastor Dhieyson Kim</strong>Direção e Docência</div>
               <div>Autenticação: <strong>${protocolo}</strong></div>
             </div>
           </div>
