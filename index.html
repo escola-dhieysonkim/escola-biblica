@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Escola Bíblica | Pastor Dhieyson Kim</title>
+  <title>Instituto Teológico Getsêmani | Pastor Dhieyson Kim</title>
   <style>
     :root {
       --bg-black: #060608;
@@ -22,12 +22,12 @@
     body { background-color: var(--bg-black); color: var(--text-white); line-height: 1.5; overflow-x: hidden; padding-bottom: 84px; }
     .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 
-    /* TOPO / LOGO */
-    .top-header { padding: 26px 0 14px; display: flex; justify-content: center; align-items: center; }
+    /* TOPO */
+    .top-header { padding: 24px 0 14px; display: flex; justify-content: center; align-items: center; }
     .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text-white); }
     .brand-logo { height: 46px; width: auto; max-width: 135px; object-fit: contain; border-radius: 8px; display: block; }
     .logo-placeholder { display: none; padding: 7px 12px; border: 1px dashed var(--purple-neon); border-radius: 8px; font-size: 0.72rem; color: var(--purple-light); }
-    .brand-dk { font-size: 1.65rem; font-weight: 800; letter-spacing: 2px; }
+    .brand-dk { font-size: 1.5rem; font-weight: 800; letter-spacing: 1.5px; }
     .brand-tag { font-size: 0.8rem; color: var(--purple-light); border: 1px solid var(--border-soft); padding: 2px 9px; border-radius: 6px; }
 
     .quick-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 6px 0 28px; }
@@ -35,15 +35,15 @@
     .quick-nav a:hover { color: var(--text-white); border-color: var(--purple-neon); background: rgba(157,78,221,0.14); }
     .quick-nav a.nav-aluno { border-color: var(--purple-neon); color: var(--purple-light); background: rgba(157,78,221,0.16); font-weight: 700; }
 
-    body.modo-aluno .hero, body.modo-aluno .benefits-section, body.modo-aluno .about-section, body.modo-aluno .catalog-section, body.modo-aluno .plans-section { display: none !important; }
+    body.modo-aluno .hero, body.modo-aluno .benefits-section, body.modo-aluno .about-section, body.modo-aluno .catalog-section, body.modo-aluno .plans-section, body.modo-aluno .unlock-section { display: none !important; }
     .aluno-page { display: none; padding: 12px 0 48px; }
     body.modo-aluno .aluno-page { display: block; }
 
     /* HERO */
     .hero { text-align: center; padding-bottom: 44px; }
     .hero-badge { display: inline-block; background: rgba(181,101,247,0.2); border: 1px solid var(--purple-neon); color: var(--purple-light); padding: 5px 16px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px; }
-    .hero-title { font-size: 2.7rem; line-height: 1.05; font-weight: 900; color: var(--purple-neon); text-transform: uppercase; margin-bottom: 16px; }
-    .hero-subtitle { font-size: 1.15rem; color: #f1f1f5; max-width: 620px; margin: 0 auto 28px; }
+    .hero-title { font-size: 2.5rem; line-height: 1.1; font-weight: 900; color: var(--purple-neon); text-transform: uppercase; margin-bottom: 16px; }
+    .hero-subtitle { font-size: 1.15rem; color: #f1f1f5; max-width: 680px; margin: 0 auto 28px; }
     .hero-subtitle .highlight { color: var(--purple-light); font-weight: 800; }
 
     .video-box { position: relative; width: 100%; max-width: 640px; margin: 0 auto 28px; aspect-ratio: 16 / 9; background: #14141b; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 16px 36px rgba(0,0,0,0.65); }
@@ -108,7 +108,6 @@
     .badge-liberada { background: rgba(37,211,102,0.16); color: #6ef09c; border: 1px solid rgba(37,211,102,0.45); }
     .badge-bloqueada { background: rgba(255,255,255,0.06); color: var(--text-muted); border: 1px solid rgba(255,255,255,0.14); }
 
-    /* MINIATURA GRÁFICA DO VÍDEO NO CARTÃO */
     .course-thumb-box {
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -122,12 +121,7 @@
       align-items: center;
       justify-content: center;
     }
-    .course-thumb-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .course-thumb-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .course-thumb-overlay {
       position: absolute;
       inset: 0;
@@ -150,67 +144,155 @@
     .course-title { font-size: 1.12rem; font-weight: 700; line-height: 1.35; margin-bottom: 8px; min-height: 44px; }
     .course-meta { list-style: none; margin-bottom: 16px; color: var(--text-muted); font-size: 0.82rem; text-transform: uppercase; line-height: 1.6; }
     .course-actions { display: flex; flex-direction: column; gap: 10px; margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08); }
-    .btn-select-combo { width: 100%; padding: 12px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.2); background: transparent; color: var(--text-muted); font-size: 0.84rem; font-weight: 700; cursor: pointer; transition: 0.2s; text-align: center; }
-    .btn-select-combo.selected { background: rgba(157,78,221,0.22); border-color: var(--purple-neon); color: var(--purple-light); }
-    .btn-assistir-direto { width: 100%; display: inline-flex; align-items: center; justify-content: center; padding: 12px 16px; border-radius: 999px; border: none; background: var(--whatsapp); color: #06210f; font-size: 0.86rem; font-weight: 800; text-decoration: none; cursor: pointer; }
+    
+    .btn-buy-card {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--purple-main);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 0 16px rgba(157, 78, 221, 0.4);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-buy-card:hover {
+      background: var(--purple-neon);
+      transform: translateY(-2px);
+    }
+
+    .btn-assistir-direto { width: 100%; display: inline-flex; align-items: center; justify-content: center; padding: 13px 16px; border-radius: 999px; border: none; background: var(--whatsapp); color: #06210f; font-size: 0.88rem; font-weight: 800; text-decoration: none; cursor: pointer; }
     .empty-msg { text-align: center; color: var(--text-muted); padding: 24px 0; grid-column: 1 / -1; }
 
-    /* PLANOS */
+    /* PLANOS E DESTAQUES */
     .plans-section { padding: 36px 0 44px; }
     .plan-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 28px; }
     .plan-card { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.12); border-radius: 18px; padding: 24px 20px; display: flex; flex-direction: column; justify-content: space-between; transition: 0.2s; }
     .plan-card:hover { transform: translateY(-3px); }
+    
     .plan-card.featured { border: 2px solid var(--purple-neon); background: linear-gradient(155deg, #201037, #111116); box-shadow: 0 0 28px rgba(157,78,221,0.35); }
+    .plan-card.levitico-destaque { border: 2px solid #6ef09c; background: linear-gradient(155deg, #0e2417, #111116); box-shadow: 0 0 24px rgba(110,240,156,0.25); }
+
     .plan-badge { background: var(--purple-main); color: var(--text-white); font-size: 0.72rem; font-weight: 800; padding: 4px 12px; border-radius: 999px; text-transform: uppercase; margin-bottom: 12px; align-self: flex-start; }
+    .plan-badge.green { background: #25d366; color: #06210f; }
+
     .plan-card h3 { font-size: 1.25rem; margin-bottom: 6px; }
     .plan-price { font-size: 2.1rem; font-weight: 900; color: var(--purple-light); margin: 8px 0 10px; }
+    .plan-price.green-text { color: #6ef09c; }
     .plan-price small { font-size: 0.85rem; font-weight: 500; color: var(--text-muted); }
     .plan-desc { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 18px; line-height: 1.5; }
 
-    /* FLUXO INTERATIVO */
-    .fluxo-box { max-width: 760px; margin: 0 auto 28px; background: linear-gradient(160deg, #171128, #0e0e14); border: 1.5px solid rgba(181,101,247,0.38); border-radius: 24px; padding: 30px 24px; box-shadow: 0 20px 48px rgba(0,0,0,0.55); }
-    .fluxo-step-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-    .fluxo-step-number { width: 28px; height: 28px; border-radius: 50%; background: var(--purple-main); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 0.84rem; font-weight: 800; }
-    .fluxo-step-title { font-size: 0.96rem; font-weight: 800; color: var(--purple-light); text-transform: uppercase; }
-    .fluxo-planos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 24px; }
-    .fluxo-plano-card { padding: 14px 10px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); color: var(--text-muted); cursor: pointer; text-align: center; transition: 0.2s; display: flex; flex-direction: column; gap: 4px; }
-    .fluxo-plano-card:hover { border-color: rgba(181,101,247,0.5); background: rgba(157,78,221,0.08); }
-    .fluxo-plano-card.active { border-color: var(--purple-neon); background: linear-gradient(145deg, rgba(157,78,221,0.3), rgba(157,78,221,0.12)); color: #ffffff; box-shadow: 0 0 16px rgba(181,101,247,0.35); }
-    .fluxo-plano-card strong { font-size: 0.86rem; color: #ffffff; }
-    .fluxo-plano-card span { font-size: 1.05rem; font-weight: 900; color: var(--purple-light); }
-    .fluxo-plano-card small { font-size: 0.74rem; color: var(--text-muted); }
+    /* MODAL DE CHECKOUT DIRETO */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-content {
+      background: linear-gradient(160deg, #18112b 0%, #0d0d14 100%);
+      border: 1.5px solid var(--purple-neon);
+      border-radius: 24px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 26px 22px;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba(157,78,221,0.3);
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: #ffffff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover { background: rgba(255,255,255,0.25); }
 
-    @media (max-width: 580px) {
-      .fluxo-planos-grid { grid-template-columns: 1fr; }
+    .modal-header { text-align: center; margin-bottom: 18px; }
+    .modal-header h3 { font-size: 1.35rem; color: #ffffff; margin-bottom: 4px; }
+    .modal-header p { font-size: 0.9rem; color: var(--purple-light); }
+    .modal-price-badge { display: inline-block; font-size: 1.6rem; font-weight: 900; color: #6ef09c; margin: 8px 0; }
+
+    .modal-step-box {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(181, 101, 247, 0.2);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .modal-step-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--purple-light);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .fluxo-temas-wrapper { background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 12px; margin-bottom: 20px; }
-    .fluxo-temas-lista { display: flex; flex-direction: column; gap: 8px; max-height: 240px; overflow-y: auto; }
-    .fluxo-aula-check { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(181,101,247,0.2); border-radius: 12px; padding: 11px 14px; cursor: pointer; font-size: 0.9rem; }
-    .fluxo-aula-check:hover { background: rgba(157,78,221,0.12); border-color: var(--purple-neon); }
-    .fluxo-aula-check input { accent-color: var(--purple-neon); width: 18px; height: 18px; }
-    .fluxo-aula-tema { display: block; font-size: 0.75rem; color: var(--purple-light); margin-top: 2px; }
-    .fluxo-aviso-destaque { background: rgba(181,101,247,0.14); border: 1px solid rgba(181,101,247,0.4); color: var(--purple-light); border-radius: 14px; padding: 16px; font-size: 0.92rem; text-align: center; line-height: 1.5; }
-    .fluxo-aviso-destaque strong { color: #ffffff; }
+    .qr-wrapper {
+      background: #ffffff;
+      width: 190px;
+      height: 190px;
+      margin: 0 auto 12px;
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qr-wrapper img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .copy-box {
+      background: #12121a;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.88rem;
+      word-break: break-all;
+      margin-bottom: 10px;
+      text-align: center;
+      color: #f1f1f5;
+    }
 
-    .fluxo-confirm-box { margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); }
+    /* SEÇÃO DE DESBLOQUEIO */
+    .unlock-section { padding: 30px 0 44px; }
+    .unlock-box {
+      max-width: 680px;
+      margin: 0 auto;
+      background: linear-gradient(150deg, #1b102e 0%, #0d0d14 100%);
+      border: 2px solid var(--purple-neon);
+      border-radius: 24px;
+      padding: 32px 24px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.6);
+    }
     .field-label { display: block; font-size: 0.84rem; color: var(--text-muted); margin-bottom: 6px; }
     .field-input { width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16); background: #161620; color: var(--text-white); font-size: 0.95rem; margin-bottom: 14px; outline: none; }
     .field-input:focus { border-color: var(--purple-neon); box-shadow: 0 0 0 3px rgba(157,78,221,0.25); }
-
-    /* PAGAMENTO */
-    .payment-box { max-width: 760px; margin: 0 auto; background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 20px; padding: 24px 20px; }
-    .payment-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
-    .pay-tab { padding: 11px 6px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); background: #181820; color: var(--text-muted); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
-    .pay-tab.active { background: var(--purple-main); color: var(--text-white); border-color: var(--purple-main); }
-    .pay-panel { display: none; }
-    .pay-panel.active { display: block; }
-    .qr-wrapper { background: #ffffff; width: 210px; height: 210px; margin: 0 auto 16px; border-radius: 14px; padding: 12px; display: flex; align-items: center; justify-content: center; text-align: center; }
-    .qr-wrapper img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .qr-fallback { display: none; color: #222; font-size: 0.82rem; font-weight: 700; }
-    .copy-box { background: #1a1a24; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 14px; font-size: 0.9rem; word-break: break-all; margin-bottom: 14px; text-align: center; }
-    .bank-list { list-style: none; font-size: 0.92rem; color: #e4e4f0; margin-bottom: 16px; }
-    .bank-list li { padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
 
     /* PÁGINA DO ALUNO */
     .aluno-topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 22px; }
@@ -239,42 +321,40 @@
   <header class="top-header container">
     <a href="#" class="brand" onclick="voltarParaInicio()">
       <div class="brand-logo-wrap">
-        <img src="logo.png" alt="Logo Escola Bíblica Pastor Dhieyson Kim" class="brand-logo" onerror="this.style.display='none'; document.getElementById('logo-aviso').style.display='inline-block';">
+        <img src="logo.png" alt="Logo Instituto Teológico Getsêmani" class="brand-logo" onerror="this.style.display='none'; document.getElementById('logo-aviso').style.display='inline-block';">
         <span id="logo-aviso" class="logo-placeholder">SUA LOGO (logo.png)</span>
       </div>
       <div class="brand-text">
-        <span class="brand-dk">DK</span>
+        <span class="brand-dk">ITG</span>
         <span class="brand-tag">ensino</span>
       </div>
     </a>
   </header>
 
   <nav class="quick-nav container">
-    <a href="#beneficios" onclick="voltarParaInicio()">Benefícios</a>
-    <a href="#pastor" onclick="voltarParaInicio()">Sobre o Pastor</a>
-    <a href="#aulas" onclick="voltarParaInicio()">Aulas</a>
+    <a href="#aulas" onclick="voltarParaInicio()">Aulas &amp; Catálogo</a>
     <a href="#planos" onclick="voltarParaInicio()">Planos &amp; Inscrição</a>
+    <a href="#desbloqueio" onclick="voltarParaInicio()">Ativar meu Acesso</a>
+    <a href="#pastor" onclick="voltarParaInicio()">Sobre o Pastor</a>
     <a href="#pagina-aluno" class="nav-aluno" onclick="abrirPaginaAluno(event)">▶ Minhas Aulas</a>
   </nav>
 
-  <!-- HERO BLACK FRIDAY -->
+  <!-- HERO -->
   <section class="hero container">
-    <span class="hero-badge">Black Friday • Especial</span>
-    <h1 class="hero-title">ESCOLA BÍBLICA<br>SEMANAL</h1>
+    <span class="hero-badge">Black Friday • Oferta Especial</span>
+    <h1 class="hero-title">INSTITUTO TEOLÓGICO<br>GETSÊMANI</h1>
     <p class="hero-subtitle">
-      Aproveite a Black Friday: <span class="highlight">Combo 3 Aulas do Espírito Santo por R$ 39,99</span> ou
-      <span class="highlight">Aulas Avulsas por R$ 19,99</span> com Certificado Oficial conduzido pelo
-      <strong>Pastor Dhieyson Kim</strong>.
+      Aprofunde seus estudos bíblicos com excelência teológica. Cursos avulsos, especializações e estudos temáticos com Certificado Oficial de Conclusão ministrados pelo <strong>Pastor Dhieyson Kim</strong>.
     </p>
 
     <div class="video-box" id="hero-video-container"></div>
-    <a href="#planos" class="btn-pill">QUERO PARTICIPAR</a>
+    <a href="#aulas" class="btn-pill">ESCOLHER MINHA AULA</a>
   </section>
 
   <!-- BENEFÍCIOS -->
   <section class="benefits-section" id="beneficios">
     <div class="container">
-      <h2 class="section-heading">BENEFÍCIOS DA ESCOLA</h2>
+      <h2 class="section-heading">BENEFÍCIOS DO INSTITUTO</h2>
       <div class="benefits-list">
         <div class="benefit-card">
           <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M10 8.5l4 2-4 2v-4z"/></svg>
@@ -286,17 +366,99 @@
         </div>
         <div class="benefit-card">
           <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <p>Pesquisa rápida por livro bíblico, temas centrais ou palavra-chave</p>
+          <p>Pesquisa rápida por livro bíblico, temas centrais ou palavras-chave</p>
         </div>
         <div class="benefit-card">
           <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-          <p>Código de acesso único vinculado ao seu CPF pelo WhatsApp</p>
+          <p>Chave de Acesso Exclusiva enviada pelo Pastor via WhatsApp</p>
         </div>
         <div class="benefit-card">
           <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-          <p>Condição especial Black Friday: Combo das 3 Aulas ou Mensalidade</p>
+          <p>Condição especial de Black Friday em combos e especializações</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO DE AULAS -->
+  <section class="catalog-section container" id="aulas">
+    <h2 class="catalog-intro">Escolha sua aula e assista hoje mesmo: <span>AULAS DISPONÍVEIS:</span></h2>
+    
+    <div class="access-banner" id="banner-status-catalogo">
+      <span>Já efetuou o pagamento e recebeu sua chave de acesso?</span>
+      <button type="button" onclick="irParaAtivacao()">ATIVAR MINHA AULA</button>
+    </div>
+
+    <input type="text" id="campo-busca" class="search-box" placeholder="Pesquisar por tema, livro bíblico ou palavra..." oninput="renderizarAulas()">
+    <div class="theme-filters" id="filtros-temas"></div>
+    <div class="course-list" id="lista-aulas"></div>
+  </section>
+
+  <!-- SEÇÃO DE PLANOS E DESTAQUES -->
+  <section class="plans-section container" id="planos">
+    <h2 class="section-heading">ESPECIALIZAÇÕES &amp; COMBOS</h2>
+    <div class="plan-cards">
+      
+      <!-- Especialização de Levítico -->
+      <div class="plan-card levitico-destaque">
+        <span class="plan-badge green">Especialização Completa</span>
+        <div>
+          <h3>Especialização no Livro de Levítico</h3>
+          <div class="plan-price green-text">R$ 39,99 <small>taxa única</small></div>
+          <p class="plan-desc">Curso aprofundado com 4 aulas sobre o Livro de Levítico, santidade, sacerdócio e contexto bíblico. Acesso vitalício e Certificado Oficial exclusivo.</p>
+        </div>
+        <button type="button" class="btn-buy-card" style="background:#25d366; color:#06210f;" onclick="abrirCheckoutAula(4)">
+          ⚡ GERAR PIX • R$ 39,99
+        </button>
+      </div>
+
+      <!-- Combo Black Friday -->
+      <div class="plan-card featured">
+        <span class="plan-badge">Destaque • Black Friday</span>
+        <div>
+          <h3>Combo 3 Aulas (Espírito Santo)</h3>
+          <div class="plan-price">R$ 39,99 <small>taxa única</small></div>
+          <p class="plan-desc">Oferta de Black Friday: pacote completo com as <strong>3 Fases do Espírito Santo</strong> (Aulas 1, 2 e 3) integradas com desconto especial e Certificado Oficial.</p>
+        </div>
+        <button type="button" class="btn-buy-card" onclick="abrirCheckoutPlano('combo')">
+          ⚡ GERAR PIX • R$ 39,99
+        </button>
+      </div>
+
+      <!-- Mensalidade -->
+      <div class="plan-card">
+        <div>
+          <h3>Acesso Completo Mensal</h3>
+          <div class="plan-price">R$ 49,99 <small>/ mês (mensalidade)</small></div>
+          <p class="plan-desc">Acesso irrestrito a todos os temas do instituto e a todas as novas aulas semanais publicadas enquanto mantiver a mensalidade ativa.</p>
+        </div>
+        <button type="button" class="btn-outline" onclick="abrirCheckoutPlano('mensal')">
+          ⚡ GERAR PIX • R$ 49,99 / MÊS
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO DE DESBLOQUEIO DE ACESSO -->
+  <section class="unlock-section container" id="desbloqueio">
+    <div class="unlock-box">
+      <div style="text-align: center; margin-bottom: 20px;">
+        <span class="hero-badge" style="margin-bottom: 8px;">Área de Desbloqueio</span>
+        <h2 style="font-size: 1.6rem; color: #ffffff;">Já realizou o pagamento?</h2>
+        <p style="font-size: 0.92rem; color: var(--text-muted); margin-top: 6px; line-height: 1.6;">
+          Informe o seu CPF e a <strong>Chave de Acesso Exclusiva</strong> que o Pastor Dhieyson Kim enviou no seu WhatsApp após a confirmação do pagamento.
+        </p>
+      </div>
+
+      <label class="field-label" for="ativar-cpf-input">Seu CPF (o mesmo informado no WhatsApp)</label>
+      <input type="text" id="ativar-cpf-input" class="field-input" placeholder="Ex.: 123.456.789-00" maxlength="14" oninput="mascaraCPF(this)">
+
+      <label class="field-label" for="ativar-codigo-input">Chave de Acesso recebida no WhatsApp</label>
+      <input type="text" id="ativar-codigo-input" class="field-input" placeholder="Ex.: 123-DKLEV-00 ou 123-DK19-00">
+
+      <button type="button" class="btn-pill" style="max-width:100%;" onclick="confirmarChaveEAbrirAulas()">
+        DESBLOQUEAR E ABRIR MINHAS AULAS
+      </button>
     </div>
   </section>
 
@@ -310,141 +472,19 @@
         </div>
       </div>
       <div class="about-text-col">
-        <span class="about-badge">Direção &amp; Ensino Bíblico</span>
+        <span class="about-badge">Direção &amp; Ensino Teológico</span>
         <h2 class="about-title">Pastor Dhieyson Kim <span>Compromisso e Fidelidade às Escrituras</span></h2>
-        <p class="about-desc">Pastor Dhieyson Kim é escritor e teólogo dedicado à expansão do Reino de Deus. Casado há 15 anos com a missionária Rafaela Cristina — com quem compartilha uma história de duas décadas —, é pai de duas filhas. Bacharel e mestre em Teologia com especialização em Exegese e Análise Textual, o pastor busca contribuir para o crescimento espiritual da Igreja por meio do ensino bíblico fundamentado, da reflexão teológica e da exposição fiel das Escrituras Sagradas.</p>
-        <p class="about-desc">Todas as exposições bíblicas e estudos semanais são ministrados com riqueza histórica, teológica e aplicação prática para o seu crescimento pessoal e ministerial.</p>
+        <p class="about-desc">
+          O <strong>Pastor Dhieyson Kim</strong> é escritor e teólogo dedicado à expansão do Reino de Deus. Casado há 15 anos com a missionária Rafaela Cristina — com quem compartilha uma história de duas décadas —, é pai de duas filhas.
+        </p>
+        <p class="about-desc">
+          Bacharel e mestre em Teologia com especialização em Exegese e Análise Textual, busca contribuir para o crescimento espiritual da Igreja por meio do ensino bíblico fundamentado, da reflexão teológica e da exposição fiel das Escrituras Sagradas.
+        </p>
         <div class="about-pills">
           <span class="about-pill-item">Estudo Versículo por Versículo</span>
-          <span class="about-pill-item">Organizado por Temas</span>
+          <span class="about-pill-item">Exegese e Análise Textual</span>
           <span class="about-pill-item">Certificado Incluso</span>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CATÁLOGO COM MINIATURAS VISUAIS -->
-  <section class="catalog-section container" id="aulas">
-    <h2 class="catalog-intro">Explore nossas aulas e monte seu estudo <span>ORGANIZADO POR TEMAS:</span></h2>
-    <div class="access-banner" id="banner-status-catalogo">
-      <span>Já pagou e tem seu código? Abra suas aulas.</span>
-      <button type="button" onclick="irParaLiberacao()">DIGITAR CÓDIGO</button>
-    </div>
-    <input type="text" id="campo-busca" class="search-box" placeholder="Pesquisar por tema, livro bíblico ou palavra..." oninput="renderizarAulas()">
-    <div class="theme-filters" id="filtros-temas"></div>
-    <div class="course-list" id="lista-aulas"></div>
-  </section>
-
-  <!-- PLANOS E INSCRIÇÃO -->
-  <section class="plans-section container" id="planos">
-    <h2 class="section-heading">PLANOS E INSCRIÇÃO</h2>
-    <div class="plan-cards">
-      <div class="plan-card">
-        <div>
-          <h3>Aula Avulsa</h3>
-          <div class="plan-price">R$ 19,99 <small>taxa única</small></div>
-          <p class="plan-desc">Acesso vitalício a 1 aula avulsa à sua escolha de qualquer tema do catálogo, com Certificado Oficial incluso.</p>
-        </div>
-        <button type="button" class="btn-outline" onclick="escolherPlanoERolar('avulsa')">SELECIONAR POR R$ 19,99</button>
-      </div>
-
-      <div class="plan-card featured">
-        <span class="plan-badge">Destaque • Black Friday</span>
-        <div>
-          <h3>Combo 3 Aulas (Espírito Santo)</h3>
-          <div class="plan-price">R$ 39,99 <small>taxa única</small></div>
-          <p class="plan-desc">Oferta Black Friday: pacote completo com as <strong>3 Fases do Espírito Santo</strong> (Aulas 1, 2 e 3) com desconto especial e Certificado Oficial.</p>
-        </div>
-        <button type="button" class="btn-outline" onclick="escolherPlanoERolar('combo')">SELECIONAR COMBO POR R$ 39,99</button>
-      </div>
-
-      <div class="plan-card">
-        <div>
-          <h3>Acesso Completo Mensal</h3>
-          <div class="plan-price">R$ 49,99 <small>/ mês (mensalidade)</small></div>
-          <p class="plan-desc">Acesso irrestrito a todos os temas da escola e a todas as novas aulas semanais publicadas enquanto mantiver a mensalidade ativa.</p>
-        </div>
-        <button type="button" class="btn-outline" onclick="escolherPlanoERolar('mensal')">ASSINAR POR R$ 49,99 / MÊS</button>
-      </div>
-    </div>
-
-    <!-- FLUXO INTERATIVO -->
-    <div class="fluxo-box" id="fluxo-inscricao">
-      <div class="fluxo-step-header">
-        <div class="fluxo-step-number">1</div>
-        <div class="fluxo-step-title">Escolha seu Plano</div>
-      </div>
-      <div class="fluxo-planos-grid">
-        <div class="fluxo-plano-card" data-plano="avulsa" onclick="selecionarPlanoFluxo('avulsa')">
-          <strong>Aula Avulsa</strong>
-          <span>R$ 19,99</span>
-          <small>1 aula à sua escolha</small>
-        </div>
-        <div class="fluxo-plano-card active" data-plano="combo" onclick="selecionarPlanoFluxo('combo')">
-          <strong>Combo Black Friday</strong>
-          <span>R$ 39,99</span>
-          <small>3 Aulas Espírito Santo</small>
-        </div>
-        <div class="fluxo-plano-card" data-plano="mensal" onclick="selecionarPlanoFluxo('mensal')">
-          <strong>Acesso Completo</strong>
-          <span>R$ 49,99</span>
-          <small>/ mês (mensalidade)</small>
-        </div>
-      </div>
-
-      <div class="fluxo-step-header">
-        <div class="fluxo-step-number">2</div>
-        <div class="fluxo-step-title" id="fluxo-titulo-temas">Aulas Inclusas</div>
-      </div>
-      <div class="fluxo-temas-wrapper" id="fluxo-seletor-aulas"></div>
-
-      <div style="margin-bottom: 24px;">
-        <button type="button" class="btn-outline" onclick="enviarPedidoWhatsApp()">ENVIAR ESCOLHA E SOLICITAR CÓDIGO NO WHATSAPP</button>
-      </div>
-
-      <div class="fluxo-confirm-box">
-        <div class="fluxo-step-header">
-          <div class="fluxo-step-number">3</div>
-          <div class="fluxo-step-title">Já pagou? Digite seu CPF e o Código recebido</div>
-        </div>
-        <label class="field-label" for="fluxo-cpf-input">Seu CPF (para validação e emissão do certificado)</label>
-        <input type="text" id="fluxo-cpf-input" class="field-input" placeholder="Ex: 123.456.789-00" maxlength="14" oninput="mascaraCPF(this)">
-
-        <label class="field-label" for="fluxo-codigo-input">Código de Confirmação recebido no WhatsApp</label>
-        <input type="text" id="fluxo-codigo-input" class="field-input" placeholder="Ex: 123-DK39-00">
-
-        <button type="button" class="btn-pill" style="max-width:100%;" onclick="confirmarPagamentoEAbrirAulas()">VALIDAR CPF, CÓDIGO E ABRIR MINHAS AULAS</button>
-      </div>
-    </div>
-
-    <!-- CAIXA DE PAGAMENTO -->
-    <div class="payment-box">
-      <div class="payment-tabs">
-        <button type="button" class="pay-tab active" onclick="trocarPagamento('pix', this)">PIX</button>
-        <button type="button" class="pay-tab" onclick="trocarPagamento('deposito', this)">Depósito</button>
-        <button type="button" class="pay-tab" onclick="trocarPagamento('cartao', this)">Cartão</button>
-      </div>
-
-      <div id="painel-pix" class="pay-panel active">
-        <div class="qr-wrapper">
-          <img src="qrcode-pix.png" alt="QR Code PIX Pastor Dhieyson Kim" onerror="this.style.display='none'; document.getElementById('qr-aviso').style.display='block';">
-          <div id="qr-aviso" class="qr-fallback">qrcode-pix.png</div>
-        </div>
-        <div class="copy-box" id="texto-chave-pix"></div>
-        <div style="display:flex; flex-direction:column; gap:10px;">
-          <button type="button" class="btn-outline" onclick="copiarChavePix()">COPIAR CHAVE PIX</button>
-          <button type="button" class="btn-pill" style="max-width:100%;" onclick="enviarComprovanteWhatsApp()">JÁ PAGUEI • ENVIAR COMPROVANTE COM CPF</button>
-        </div>
-      </div>
-
-      <div id="painel-deposito" class="pay-panel">
-        <ul class="bank-list" id="lista-dados-banco"></ul>
-        <button type="button" class="btn-pill" style="max-width:100%;" onclick="enviarComprovanteWhatsApp()">ENVIAR COMPROVANTE COM CPF NO WHATSAPP</button>
-      </div>
-
-      <div id="painel-cartao" class="pay-panel" style="text-align:center; padding: 10px 0;">
-        <p style="color: var(--text-muted); font-size: 0.94rem; margin-bottom: 16px;">Em breve pagamento automatizado por <strong>Cartão de Crédito</strong>. Finalize com rapidez e segurança via PIX ou Depósito.</p>
-        <button type="button" class="btn-outline" onclick="enviarPedidoWhatsApp('cartao')">FALAR SOBRE CARTÃO NO WHATSAPP</button>
       </div>
     </div>
   </section>
@@ -468,10 +508,10 @@
       <div style="text-align: center; margin-bottom: 18px;">
         <span class="hero-badge" style="margin-bottom:8px;">Exclusivo para Alunos</span>
         <h3 style="font-size: 1.45rem; color: #ffffff;">Certificado Oficial de Acesso</h3>
-        <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 6px;">Preencha seu nome para emitir e baixar seu certificado registrado com seu CPF.</p>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 6px;">Informe seu nome completo para emitir e baixar o certificado registrado com o seu CPF.</p>
       </div>
-      <label class="field-label" for="cert-nome">Nome completo do aluno</label>
-      <input type="text" id="cert-nome" class="field-input" placeholder="Ex: Maria Aparecida Silva">
+      <label class="field-label" for="cert-nome">Nome completo do(a) aluno(a)</label>
+      <input type="text" id="cert-nome" class="field-input" placeholder="Ex.: Maria Aparecida Silva">
       <div id="cert-preview" class="cert-preview"></div>
       <div style="display:flex; flex-direction:column; gap:10px;">
         <button type="button" class="btn-pill" style="max-width:100%;" onclick="gerarCertificadoAluno()">GERAR MEU CERTIFICADO</button>
@@ -480,17 +520,63 @@
     </div>
   </section>
 
+  <!-- MODAL DE CHECKOUT DIRETO -->
+  <div class="modal-overlay" id="checkout-modal">
+    <div class="modal-content">
+      <button type="button" class="modal-close" onclick="fecharModalCheckout()">✕</button>
+      
+      <div class="modal-header">
+        <span class="hero-badge" id="modal-badge">Pagamento Seguro</span>
+        <h3 id="modal-item-titulo">Liberar Aula</h3>
+        <div class="modal-price-badge" id="modal-item-preco">R$ 19,99</div>
+        <p id="modal-item-desc">Acesso vitalício + Certificado Oficial de Conclusão</p>
+      </div>
+
+      <!-- PASSO 1: PIX -->
+      <div class="modal-step-box">
+        <div class="modal-step-title">1. Faça o PIX de qualquer banco</div>
+        <div class="qr-wrapper">
+          <img src="qrcode-pix.png" alt="QR Code PIX Pastor Dhieyson Kim" onerror="this.style.display='none'; document.getElementById('qr-modal-aviso').style.display='block';">
+          <div id="qr-modal-aviso" style="display:none; color:#222; font-size:0.8rem; font-weight:bold; text-align:center;">qrcode-pix.png</div>
+        </div>
+        <div class="copy-box" id="modal-chave-pix">
+          <strong>Chave PIX (Celular):</strong> 16982073310<br>
+          <small style="color:#b8b8c7;">Titular: Pastor Dhieyson Kim</small>
+        </div>
+        <button type="button" class="btn-outline" style="width:100%;" onclick="copiarChavePix()">COPIAR CHAVE PIX</button>
+      </div>
+
+      <!-- PASSO 2: WHATSAPP -->
+      <div class="modal-step-box">
+        <div class="modal-step-title">2. Envie o comprovante com seu CPF</div>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:12px;">
+          Após pagar, envie o comprovante no WhatsApp do Pastor. Ele enviará a sua chave de acesso em instantes.
+        </p>
+        <button type="button" class="btn-assistir-direto" style="width:100%;" onclick="enviarComprovanteModalWhatsApp()">
+          JÁ FIZ O PIX • ENVIAR NO WHATSAPP ↗
+        </button>
+      </div>
+
+      <div style="text-align: center; margin-top: 14px;">
+        <a href="#desbloqueio" onclick="fecharModalCheckout()" style="color:var(--purple-light); font-size:0.86rem; text-decoration:underline;">
+          Já recebeu a sua Chave de Acesso? Clique aqui para desbloquear.
+        </a>
+      </div>
+    </div>
+  </div>
+
   <footer class="container">
-    © <span id="ano-atual"></span> Escola Bíblica • Pastor Dhieyson Kim. Todos os direitos reservados.
+    © <span id="ano-atual"></span> Instituto Teológico Getsêmani • Pastor Dhieyson Kim. Todos os direitos reservados.
   </footer>
 
   <a id="wa-float-link" href="#" target="_blank" class="wa-float">WhatsApp</a>
 
+  <!-- JAVASCRIPT CORRIGIDO E SEM FALHAS -->
   <script>
     const CONFIG = {
-      whatsapp: "5516982073310",
-      videoApresentacaoYoutube: "https://youtu.be/kZPMJHxzaBs",
-      chavePix: "(38) 99805-8931",
+      whatsapp: "553898435341",
+      videoApresentacaoYoutube: "https://youtu.be/GfwWzklFl3U",
+      chavePix: "3899805-8931",
       nomeRecebedorPix: "Rafaela Cristina da Silva Flávio Alves",
       banco: "CAIXA Econômica Federal (104)",
       agencia: "3880",
@@ -500,67 +586,68 @@
       diasMensal: 30
     };
 
+    /* AS 7 AULAS COMPLETAS (SEM HORÁRIOS IRREAIS) */
     const AULAS = [
       {
         id: 1,
-        titulo: "1 FASES DO ESPIRITO SANTO",
-        tema: "Espirito Santo",
-        aulasQtd: "1 AULAS",
-        horas: "1 HORAS",
+        titulo: "1ª Fase do Espírito Santo",
+        tema: "Espírito Santo",
+        preco: "19,99",
+        aulasQtd: "3 AULAS",
         youtubeUrl: "https://youtu.be/vNzErHKiuhc",
-        tags: ["Espirito Santo", "genesis", "pentateuco", "historia"]
+        tags: ["Espírito Santo", "gênesis", "pentateuco", "história"]
       },
       {
         id: 2,
-        titulo: "2 FASES DO ESPIRITO SANTO",
-        tema: "Espirito Santo",
+        titulo: "2ª Fase do Espírito Santo",
+        tema: "Espírito Santo",
+        preco: "19,99",
         aulasQtd: "2 AULAS",
-        horas: "1 HORAS",
         youtubeUrl: "https://youtu.be/H3NYd1iCMQU",
-        tags: ["Espirito Santo", "genesis", "pentateuco", "historia"]
+        tags: ["Espírito Santo", "gênesis", "pentateuco", "história"]
       },
       {
         id: 3,
-        titulo: "3 FASES DO ESPIRITO SANTO",
-        tema: "Espirito Santo",
+        titulo: "3ª Fase do Espírito Santo",
+        tema: "Espírito Santo",
+        preco: "19,99",
         aulasQtd: "3 AULAS",
-        horas: "1 HORAS",
         youtubeUrl: "https://youtu.be/olKo6Y5UBns",
-        tags: ["Espirito Santo", "genesis", "pentateuco", "historia"]
+        tags: ["Espírito Santo", "gênesis", "pentateuco", "história"]
       },
       {
         id: 4,
-        titulo: "Especialização Livro De Levítico",
+        titulo: "Especialização no Livro de Levítico",
         tema: "Família",
+        preco: "39,99",
         aulasQtd: "4 AULAS",
-        horas: "1 HORAS",
         youtubeUrl: "https://youtu.be/y33SC17PKRo",
-        tags: ["familia", "casamento", "filhos", "lar", "relacionamento", "levitico"]
+        tags: ["família", "casamento", "filhos", "lar", "relacionamento", "levítico"]
       },
       {
         id: 5,
-        titulo: "Mundo Espiritual Aula 01",
+        titulo: "Mundo Espiritual – Aula 01",
         tema: "Vida Cristã",
+        preco: "19,99",
         aulasQtd: "3 AULAS",
-        horas: "1 HORAS",
         youtubeUrl: "https://youtu.be/ioEk4_5xQ8M",
-        tags: ["oracao", "jejum", "devocional", "intimidade", "espiritualidade"]
+        tags: ["oração", "jejum", "devocional", "intimidade", "espiritualidade"]
       },
       {
         id: 6,
-        titulo: "Mundo Espiritual Aula 02",
-        tema: "Mundo Espiritual",
+        titulo: "Mundo Espiritual – Aula 02",
+        tema: "Liderança",
+        preco: "19,99",
         aulasQtd: "1 AULA",
-        horas: "1 HORAS",
-        youtubeUrl: "https://youtu.be/pElMbVL8PbE",
-        tags: ["lideranca", "ministerio", "igreja", "servico", "chamado"]
+        youtubeUrl: "https://youtu.be/988GEn9HIAo",
+        tags: ["liderança", "ministério", "igreja", "serviço", "chamado"]
       },
       {
         id: 7,
-        titulo: "Mundo Espiritual Aula 03",
+        titulo: "Mundo Espiritual – Aula 03",
         tema: "Mundo Espiritual",
+        preco: "19,99",
         aulasQtd: "1 AULA",
-        horas: "1 HORAS",
         youtubeUrl: "https://youtu.be/yeWb8xU5o1E",
         tags: ["liderança", "ministério", "igreja", "serviço", "chamado"]
       }
@@ -568,11 +655,10 @@
 
     const STORAGE_KEY = "dk_sessao_aluno";
     let temaAtual = "Todos";
-    let planoEscolhidoFluxo = "combo";
-    let idsEscolhidos = [1, 2, 3];
     let alunoLogado = null;
     let videoTocandoId = null;
     let temaFiltroAluno = "Todos";
+    let itemSelecionadoCheckout = null;
     let dadosCertificadoAtual = null;
 
     function mascaraCPF(input) {
@@ -616,23 +702,14 @@
     function inicializarSite() {
       document.getElementById("ano-atual").textContent = new Date().getFullYear();
       document.getElementById("hero-video-container").innerHTML = montarCardDiretoYoutube(
-        CONFIG.videoApresentacaoYoutube, "ESCOLA BÍBLICA SEMANAL", "Pastor Dhieyson Kim"
+        CONFIG.videoApresentacaoYoutube, "INSTITUTO TEOLÓGICO GETSÊMANI", "Pastor Dhieyson Kim"
       );
-      document.getElementById("wa-float-link").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Olá, Pastor Dhieyson Kim! Gostaria de informações sobre a Escola Bíblica.")}`;
-      document.getElementById("texto-chave-pix").innerHTML = `<strong>Chave PIX:</strong> ${CONFIG.chavePix}<br><span style="color:#b8b8c7;font-size:0.8rem;">Favorecido: ${CONFIG.nomeRecebedorPix}</span>`;
-      document.getElementById("lista-dados-banco").innerHTML = `
-        <li><strong>Banco:</strong> ${CONFIG.banco}</li>
-        <li><strong>Agência:</strong> ${CONFIG.agencia}</li>
-        <li><strong>Conta:</strong> ${CONFIG.conta}</li>
-        <li><strong>Titular:</strong> ${CONFIG.titular}</li>
-        <li><strong>CPF / CNPJ:</strong> ${CONFIG.cpfCnpj}</li>
-      `;
-
+      document.getElementById("wa-float-link").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Olá, Pastor Dhieyson Kim! Gostaria de informações sobre o Instituto Teológico Getsêmani.")}`;
+      
       alunoLogado = carregarSessaoAluno();
       atualizarBannerCatalogo();
       renderizarFiltrosTemas();
       renderizarAulas();
-      renderizarSeletorFluxo();
     }
 
     function aulaEstaLiberada(id) {
@@ -645,16 +722,16 @@
       const banner = document.getElementById("banner-status-catalogo");
       if (!banner) return;
       if (alunoLogado) {
-        banner.innerHTML = `<span style="color:#8bf5b0;">✅ Acesso ativo (CPF ${alunoLogado.cpf})!</span><button type="button" onclick="entrarNaPaginaAluno()">ABRIR MINHAS AULAS</button>`;
+        banner.innerHTML = `<span style="color:#8bf5b0;">✅ Acesso ativo (CPF: ${alunoLogado.cpf})!</span><button type="button" onclick="entrarNaPaginaAluno()">ABRIR MINHAS AULAS</button>`;
       } else {
-        banner.innerHTML = `<span>Já pagou e recebeu seu código no WhatsApp?</span><button type="button" onclick="irParaLiberacao()">DIGITAR CÓDIGO</button>`;
+        banner.innerHTML = `<span>Já efetuou o pagamento e recebeu sua chave de acesso?</span><button type="button" onclick="irParaAtivacao()">ATIVAR MINHA AULA</button>`;
       }
     }
 
-    function irParaLiberacao() {
+    function irParaAtivacao() {
       voltarParaInicio();
-      document.getElementById("fluxo-inscricao").scrollIntoView({ behavior: "smooth" });
-      setTimeout(() => document.getElementById("fluxo-cpf-input").focus(), 400);
+      document.getElementById("desbloqueio").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => document.getElementById("ativar-cpf-input").focus(), 400);
     }
 
     function renderizarFiltrosTemas() {
@@ -679,22 +756,24 @@
       });
 
       if (filtradas.length === 0) {
-        container.innerHTML = `<p class="empty-msg">Nenhuma aula encontrada.</p>`;
+        container.innerHTML = `<p class="empty-msg">Nenhuma aula encontrada para a busca realizada.</p>`;
         return;
       }
 
       container.innerHTML = filtradas.map((aula, index) => {
         const liberada = aulaEstaLiberada(aula.id);
-        const selecionada = idsEscolhidos.includes(aula.id);
         const linkDireto = montarUrlDiretaYoutube(aula.youtubeUrl);
         const ytId = extrairIdYoutube(aula.youtubeUrl);
         const num = String(index + 1).padStart(2, "0");
+        const precoAula = aula.preco || "19,99";
 
-        let btnAssistir = "";
+        let botaoAcao = "";
         if (liberada) {
-          btnAssistir = linkDireto
+          botaoAcao = linkDireto
             ? `<a href="${linkDireto}" target="_blank" rel="noopener noreferrer" class="btn-assistir-direto">▶ ASSISTIR NO YOUTUBE ↗</a>`
             : `<button type="button" class="btn-assistir-direto" onclick="abrirAulaNaAreaAluno(${aula.id})">▶ ABRIR EM MINHAS AULAS</button>`;
+        } else {
+          botaoAcao = `<button type="button" class="btn-buy-card" onclick="abrirCheckoutAula(${aula.id})">⚡ GERAR PIX • R$ ${precoAula}</button>`;
         }
 
         const thumbConteudo = ytId
@@ -708,117 +787,108 @@
                 <span class="course-number">${num}</span>
                 <span class="badge-status ${liberada ? "badge-liberada" : "badge-bloqueada"}">${liberada ? "🔓 LIBERADA" : "🔒 CONTEÚDO PAGO"}</span>
               </div>
-              <div class="course-thumb-box">
+              <div class="course-thumb-box" onclick="${liberada ? `abrirAulaNaAreaAluno(${aula.id})` : `abrirCheckoutAula(${aula.id})`}" style="cursor:pointer;">
                 ${thumbConteudo}
               </div>
               <h3 class="course-title">${aula.titulo}</h3>
               <ul class="course-meta">
                 <li>• TEMA: ${aula.tema}</li>
-                <li>• ${aula.aulasQtd} • ${aula.horas}</li>
-                <li>• CERTIFICADO DE ACESSO</li>
+                <li>• ${aula.aulasQtd}</li>
+                <li>• CERTIFICADO INCLUSO</li>
               </ul>
             </div>
             <div class="course-actions">
-              <button type="button" class="btn-select-combo ${selecionada ? "selected" : ""}" onclick="alternarEscolhaCatalogo(${aula.id})">
-                ${selecionada ? "✓ SELECIONADA" : "+ ESCOLHER ESTA AULA"}
-              </button>
-              ${btnAssistir}
+              ${botaoAcao}
             </div>
           </article>
         `;
       }).join("");
     }
 
-    function alternarEscolhaCatalogo(id) {
-      if (planoEscolhidoFluxo !== "avulsa") {
-        selecionarPlanoFluxo("avulsa");
+    /* CHECKOUT DIRETO / MODAL */
+    function abrirCheckoutAula(id) {
+      const aula = AULAS.find((a) => a.id === id);
+      if (!aula) return;
+
+      if (aula.id === 4) {
+        itemSelecionadoCheckout = {
+          tipo: "levitico",
+          id: 4,
+          titulo: "Especialização no Livro de Levítico",
+          preco: "R$ 39,99",
+          desc: "Acesso vitalício ao curso completo de Levítico (4 aulas) + Certificado Oficial de Especialização."
+        };
+      } else {
+        itemSelecionadoCheckout = {
+          tipo: "avulsa",
+          id: aula.id,
+          titulo: aula.titulo,
+          preco: "R$ " + (aula.preco || "19,99"),
+          desc: `Acesso vitalício à aula "${aula.titulo}" + Certificado Oficial.`
+        };
       }
-      idsEscolhidos = [id];
-      renderizarAulas();
-      renderizarSeletorFluxo();
+      exibirModalCheckout();
     }
 
-    function escolherPlanoERolar(plano) {
-      selecionarPlanoFluxo(plano);
-      document.getElementById("fluxo-inscricao").scrollIntoView({ behavior: "smooth" });
+    function abrirCheckoutPlano(tipo) {
+      if (tipo === "combo") {
+        itemSelecionadoCheckout = {
+          tipo: "combo",
+          id: [1, 2, 3],
+          titulo: "Combo Black Friday (3 Aulas)",
+          preco: "R$ 39,99",
+          desc: "Acesso permanente às 3 Fases do Espírito Santo (Aulas 1, 2 e 3) + Certificado."
+        };
+      } else if (tipo === "mensal") {
+        itemSelecionadoCheckout = {
+          tipo: "mensal",
+          id: "todas",
+          titulo: "Acesso Completo Mensal",
+          preco: "R$ 49,99 / mês",
+          desc: "Acesso a todas as aulas do instituto com renovação a cada 30 dias."
+        };
+      }
+      exibirModalCheckout();
     }
 
-    function selecionarPlanoFluxo(plano) {
-      planoEscolhidoFluxo = plano;
-      document.querySelectorAll(".fluxo-plano-card").forEach((card) => {
-        card.classList.toggle("active", card.dataset.plano === plano);
+    function exibirModalCheckout() {
+      if (!itemSelecionadoCheckout) return;
+      document.getElementById("modal-item-titulo").textContent = itemSelecionadoCheckout.titulo;
+      document.getElementById("modal-item-preco").textContent = itemSelecionadoCheckout.preco;
+      document.getElementById("modal-item-desc").textContent = itemSelecionadoCheckout.desc;
+      document.getElementById("checkout-modal").classList.add("active");
+    }
+
+    function fecharModalCheckout() {
+      document.getElementById("checkout-modal").classList.remove("active");
+    }
+
+    function copiarChavePix() {
+      navigator.clipboard.writeText(CONFIG.chavePix).then(() => {
+        alert("Chave PIX (16982073310) copiada! Cole no aplicativo do seu banco.");
+      }).catch(() => {
+        prompt("Copie a chave PIX:", CONFIG.chavePix);
       });
-
-      if (plano === "combo") {
-        idsEscolhidos = [1, 2, 3];
-      } else if (plano === "avulsa") {
-        idsEscolhidos = idsEscolhidos.length > 0 ? [idsEscolhidos[0]] : [1];
-      } else if (plano === "mensal") {
-        idsEscolhidos = AULAS.map((a) => a.id);
-      }
-
-      renderizarSeletorFluxo();
-      renderizarAulas();
     }
 
-    function renderizarSeletorFluxo() {
-      const titulo = document.getElementById("fluxo-titulo-temas");
-      const box = document.getElementById("fluxo-seletor-aulas");
-      if (!box) return;
-
-      if (planoEscolhidoFluxo === "combo") {
-        titulo.textContent = "2. Aulas Inclusas no Combo Black Friday (R$ 39,99)";
-        box.innerHTML = `
-          <div class="fluxo-aviso-destaque">
-            🔥 <strong>Combo Black Friday selecionado!</strong><br>
-            Você terá acesso permanente às <strong>3 Fases do Espírito Santo</strong> (Aulas 01, 02 e 03) juntas por apenas <strong>R$ 39,99</strong> taxa única com Certificado Oficial.
-          </div>
-        `;
-        return;
-      }
-
-      if (planoEscolhidoFluxo === "mensal") {
-        titulo.textContent = "2. Aulas Inclusas no Acesso Completo Mensal";
-        box.innerHTML = `
-          <div class="fluxo-aviso-destaque" style="background: rgba(37,211,102,0.12); border-color: rgba(37,211,102,0.35); color: #8bf5b0;">
-            ✅ <strong>Mensalidade de R$ 49,99 / mês selecionada!</strong><br>
-            Acesso irrestrito a <strong>todos os temas e aulas da escola</strong> com renovação a cada 30 dias enquanto mantiver ativa.
-          </div>
-        `;
-        return;
-      }
-
-      titulo.textContent = "2. Escolha 1 aula avulsa para liberar (R$ 19,99)";
-      box.innerHTML = `<div class="fluxo-temas-lista">` + AULAS.map((aula) => {
-        const marcado = idsEscolhidos.includes(aula.id);
-        return `
-          <label class="fluxo-aula-check">
-            <input type="radio" name="aula_escolhida" ${marcado ? "checked" : ""} onchange="selecionarAulaUnicaFluxo(${aula.id})">
-            <div>
-              <strong>${aula.titulo}</strong>
-              <span class="fluxo-aula-tema">Tema: ${aula.tema} • ${aula.horas}</span>
-            </div>
-          </label>
-        `;
-      }).join("") + `</div>`;
+    function enviarComprovanteModalWhatsApp() {
+      if (!itemSelecionadoCheckout) return;
+      const msg = `Olá, Pastor Dhieyson Kim! Acabei de realizar o pagamento via PIX para o Instituto Teológico Getsêmani.\n\n*Item escolhido:* ${itemSelecionadoCheckout.titulo} (${itemSelecionadoCheckout.preco})\n\nSeguem o comprovante de pagamento e o meu CPF para emissão da minha Chave de Acesso:`;
+      window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
-    function selecionarAulaUnicaFluxo(id) {
-      idsEscolhidos = [id];
-      renderizarAulas();
-    }
-
-    function confirmarPagamentoEAbrirAulas() {
-      const cpfBruto = document.getElementById("fluxo-cpf-input").value;
+    /* CONFIRMAÇÃO DE CHAVE DE ACESSO + CPF */
+    function confirmarChaveEAbrirAulas() {
+      const cpfBruto = document.getElementById("ativar-cpf-input").value;
       const cpfLimpo = cpfBruto.replace(/\D/g, "");
-      const cod = document.getElementById("fluxo-codigo-input").value.trim().toUpperCase().replace(/\s+/g, "");
+      const cod = document.getElementById("ativar-codigo-input").value.trim().toUpperCase().replace(/\s+/g, "");
 
       if (!cpfLimpo || cpfLimpo.length !== 11) {
-        alert("Digite um CPF válido com 11 dígitos.");
+        alert("Por favor, digite um CPF válido contendo 11 dígitos.");
         return;
       }
       if (!cod) {
-        alert("Digite o código de confirmação recebido no WhatsApp.");
+        alert("Por favor, digite a Chave de Acesso recebida no WhatsApp.");
         return;
       }
 
@@ -829,24 +899,45 @@
       let dias = 0;
       let idsLiberar = [];
 
-      if (cod === `${p3}-DK19-${u2}` || cod === `${p3}DK19${u2}` || cod === "DK-19") {
-        planoValidado = "avulsa";
-        idsLiberar = idsEscolhidos.slice(0, 1);
-      } else if (cod === `${p3}-DK39-${u2}` || cod === `${p3}DK39${u2}` || cod === `${p3}-DKBF-${u2}` || cod === `${p3}DKBF${u2}` || cod === "DK-39" || cod === "DK-BF") {
+      // 1. Chave de Levítico (R$ 39,99) -> Libera especificamente a aula 4
+      if (
+        cod === `${p3}-DKLEV-${u2}` || cod === `${p3}DKLEV${u2}` ||
+        cod === `${p3}-DK39L-${u2}` || cod === `${p3}DK39L${u2}` ||
+        cod === "DK-LEV" || cod === "DKLEV"
+      ) {
+        planoValidado = "levitico";
+        idsLiberar = [4];
+      }
+      // 2. Chave do Combo Black Friday (R$ 39,99) -> Libera Aulas 1, 2 e 3 (Espírito Santo)
+      else if (
+        cod === `${p3}-DK39-${u2}` || cod === `${p3}DK39${u2}` ||
+        cod === `${p3}-DKBF-${u2}` || cod === `${p3}DKBF${u2}` ||
+        cod === "DK-39" || cod === "DK-BF"
+      ) {
         planoValidado = "combo";
         idsLiberar = [1, 2, 3];
-      } else if (cod === `${p3}-DK49-${u2}` || cod === `${p3}DK49${u2}` || cod === `${p3}-DKMENSAL-${u2}` || cod === `${p3}DKMENSAL${u2}` || cod === "DK-49" || cod === "DK-MENSAL") {
+      }
+      // 3. Chave Avulsa (R$ 19,99)
+      else if (
+        cod === `${p3}-DK19-${u2}` || cod === `${p3}DK19${u2}` || cod === "DK-19"
+      ) {
+        planoValidado = "avulsa";
+        idsLiberar = (itemSelecionadoCheckout && itemSelecionadoCheckout.tipo === "avulsa")
+          ? [itemSelecionadoCheckout.id]
+          : [1, 2, 3, 5, 6, 7];
+      }
+      // 4. Chave Mensal (R$ 49,99 / mês)
+      else if (
+        cod === `${p3}-DK49-${u2}` || cod === `${p3}DK49${u2}` ||
+        cod === `${p3}-DKMENSAL-${u2}` || cod === `${p3}DKMENSAL${u2}` ||
+        cod === "DK-49" || cod === "DK-MENSAL"
+      ) {
         planoValidado = "mensal";
         dias = CONFIG.diasMensal;
         idsLiberar = AULAS.map((a) => a.id);
       } else {
         const cpfFmt = cpfLimpo.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4");
-        alert(`O código digitado não confere com o CPF ${cpfFmt}.\nConfira se o código recebido no WhatsApp foi gerado para este CPF.`);
-        return;
-      }
-
-      if (planoValidado === "avulsa" && idsLiberar.length < 1) {
-        alert("Selecione qual aula deseja liberar no passo 2 acima.");
+        alert(`A Chave de Acesso informada não confere com o CPF ${cpfFmt}.\nConfirme com o Pastor Dhieyson Kim no WhatsApp se a chave foi gerada para este CPF.`);
         return;
       }
 
@@ -862,8 +953,8 @@
       };
 
       localStorage.setItem(STORAGE_KEY, JSON.stringify(alunoLogado));
-      document.getElementById("fluxo-codigo-input").value = "";
-      document.getElementById("fluxo-cpf-input").value = "";
+      document.getElementById("ativar-codigo-input").value = "";
+      document.getElementById("ativar-cpf-input").value = "";
       atualizarBannerCatalogo();
       renderizarAulas();
       entrarNaPaginaAluno();
@@ -876,7 +967,7 @@
         const d = JSON.parse(salvo);
         if (d.expiraEm && Date.now() > d.expiraEm) {
           localStorage.removeItem(STORAGE_KEY);
-          alert("Sua mensalidade de 30 dias expirou. Renove no WhatsApp para continuar acessando.");
+          alert("O período da sua assinatura mensal expirou. Renove pelo WhatsApp para continuar os seus estudos.");
           return null;
         }
         return d;
@@ -890,8 +981,8 @@
       alunoLogado = carregarSessaoAluno();
       if (!alunoLogado) {
         voltarParaInicio();
-        alert("Para acessar seus vídeos, digite seu CPF e o código de confirmação no Passo 3.");
-        irParaLiberacao();
+        alert("Para acessar seus vídeos, informe seu CPF e a Chave de Acesso na seção de desbloqueio.");
+        irParaAtivacao();
         return;
       }
       entrarNaPaginaAluno();
@@ -929,6 +1020,7 @@
         : AULAS.filter((a) => Array.isArray(alunoLogado.idsLiberados) && alunoLogado.idsLiberados.includes(a.id));
 
       let nomePlano = "Aula Avulsa (R$ 19,99)";
+      if (alunoLogado.plano === "levitico") nomePlano = "Especialização no Livro de Levítico (R$ 39,99)";
       if (alunoLogado.plano === "combo") nomePlano = "Combo Black Friday (3 Aulas Espírito Santo)";
       if (alunoLogado.plano === "mensal") nomePlano = "Acesso Completo Mensal (R$ 49,99 / mês)";
 
@@ -936,7 +1028,7 @@
         ? "Válido até " + new Date(alunoLogado.expiraEm).toLocaleDateString("pt-BR")
         : "Acesso vitalício";
 
-      document.getElementById("aluno-info-plano").textContent = `Aluno CPF: ${alunoLogado.cpf} • ${nomePlano} • ${validade}`;
+      document.getElementById("aluno-info-plano").textContent = `Aluno(a) CPF: ${alunoLogado.cpf} • ${nomePlano} • ${validade}`;
 
       const temasUnicos = [...new Set(aulasDoAluno.map((a) => a.tema))];
       const filtrosBox = document.getElementById("aluno-filtros-temas");
@@ -957,7 +1049,7 @@
           <a href="${link}" target="_blank" rel="noopener noreferrer" class="aluno-video-item ${aula.id === videoTocandoId ? "tocando" : ""}" onclick="videoTocandoId=${aula.id}; renderizarPaginaAluno();">
             <div>
               <strong>${aula.titulo}</strong>
-              <small>Tema: ${aula.tema} • ${aula.horas}</small>
+              <small>Tema: ${aula.tema}</small>
             </div>
             <span class="aluno-play-badge">▶ YOUTUBE ↗</span>
           </a>
@@ -968,18 +1060,19 @@
         const aulaAtual = AULAS.find((a) => a.id === videoTocandoId);
         if (aulaAtual) {
           document.getElementById("aluno-player-titulo").textContent = `Aula selecionada: ${aulaAtual.titulo}`;
-          document.getElementById("aluno-player-box").innerHTML = montarCardDiretoYoutube(aulaAtual.youtubeUrl, aulaAtual.titulo, `Tema: ${aulaAtual.tema} • ${aulaAtual.horas}`);
+          document.getElementById("aluno-player-box").innerHTML = montarCardDiretoYoutube(aulaAtual.youtubeUrl, aulaAtual.titulo, `Tema: ${aulaAtual.tema}`);
         }
       }
     }
 
     function gerarCertificadoAluno() {
       const nome = document.getElementById("cert-nome").value.trim();
-      if (!nome) { alert("Digite seu nome completo."); return; }
-      if (!alunoLogado) { alert("Sessão expirada."); return; }
+      if (!nome) { alert("Informe seu nome completo para a emissão do certificado."); return; }
+      if (!alunoLogado) { alert("Sessão expirada. Efetue login novamente com o seu CPF e chave de acesso."); return; }
 
-      let aulasTexto = "Escola Bíblica — Acesso Oficial";
-      if (alunoLogado.plano === "mensal") aulasTexto = "Acesso Mensal aos Estudos da Escola Bíblica";
+      let aulasTexto = "Instituto Teológico Getsêmani — Acesso Oficial";
+      if (alunoLogado.plano === "mensal") aulasTexto = "Acesso aos Estudos Teológicos do Instituto Teológico Getsêmani";
+      else if (alunoLogado.plano === "levitico") aulasTexto = "Curso de Especialização no Livro de Levítico";
       else if (alunoLogado.plano === "combo") aulasTexto = "Combo Especial: As 3 Fases do Espírito Santo (Aulas 1, 2 e 3)";
       else if (Array.isArray(alunoLogado.idsLiberados) && alunoLogado.idsLiberados.length > 0) {
         aulasTexto = alunoLogado.idsLiberados.map((id) => {
@@ -989,7 +1082,7 @@
       }
 
       const dataHoje = new Date().toLocaleDateString("pt-BR");
-      const protocolo = "DK-" + Math.random().toString(36).substring(2, 8).toUpperCase();
+      const protocolo = "ITG-" + Math.random().toString(36).substring(2, 8).toUpperCase();
       const cpfAluno = alunoLogado.cpf;
 
       dadosCertificadoAtual = { nome, cpfAluno, aulasTexto, dataHoje, protocolo };
@@ -997,12 +1090,12 @@
       const prev = document.getElementById("cert-preview");
       prev.style.display = "block";
       prev.innerHTML = `
-        <div style="font-size:0.74rem;letter-spacing:2px;color:#d7a8ff;font-weight:700;">ESCOLA BÍBLICA • PR. DHIEYSON KIM</div>
+        <div style="font-size:0.74rem;letter-spacing:2px;color:#d7a8ff;font-weight:700;">INSTITUTO TEOLÓGICO GETSÊMANI • PR. DHIEYSON KIM</div>
         <h3 style="margin:8px 0 4px;font-size:1.15rem;">CERTIFICADO DE ACESSO</h3>
         <p style="font-size:0.84rem;color:#b8b8c7;">Certificamos o acesso oficial de</p>
         <div style="font-size:1.25rem;font-weight:800;margin:6px 0;">${nome}</div>
         <p style="font-size:0.82rem;color:#d7a8ff;margin-bottom:8px;"><strong>CPF:</strong> ${cpfAluno}</p>
-        <p style="font-size:0.82rem;color:#e4e4f0;margin:8px 0;"><strong>Conteúdo:</strong> ${aulasTexto}</p>
+        <p style="font-size:0.82rem;color:#e4e4f0;margin:8px 0;"><strong>Conteúdo liberado:</strong> ${aulasTexto}</p>
         <div style="font-size:0.74rem;color:#94a3b8;margin-top:10px;">Emitido em ${dataHoje} • Autenticação: ${protocolo}</div>
       `;
       document.getElementById("btn-baixar-pdf").style.display = "inline-flex";
@@ -1033,15 +1126,15 @@
         </head>
         <body>
           <div class="cert">
-            <div class="marca">ESCOLA BÍBLICA • PASTOR DHIEYSON KIM</div>
-            <h1>CERTIFICADO DE ACESSO</h1>
-            <p class="sub">Certificamos que o(a) aluno(a) abaixo possui acesso oficial liberado na Escola Bíblica:</p>
+            <div class="marca">INSTITUTO TEOLÓGICO GETSÊMANI • PASTOR DHIEYSON KIM</div>
+            <h1>CERTIFICADO DE CONCLUSÃO</h1>
+            <p class="sub">Certificamos que o(a) aluno(a) abaixo concluiu com êxito os estudos teológicos:</p>
             <div class="nome">${nome}</div>
             <div class="cpf-doc">CPF: ${cpfAluno}</div>
-            <div class="aulas"><strong>Aulas liberadas:</strong><br>${aulasTexto}</div>
+            <div class="aulas"><strong>Curso / Conteúdo:</strong><br>${aulasTexto}</div>
             <div class="rodape">
-              <div>Data: <strong>${dataHoje}</strong></div>
-              <div class="assinatura"><strong>Pastor Dhieyson Kim</strong>Direção e Ensino Bíblico</div>
+              <div>Data de emissão: <strong>${dataHoje}</strong></div>
+              <div class="assinatura"><strong>Pastor Dhieyson Kim</strong>Direção e Ensino Teológico</div>
               <div>Autenticação: <strong>${protocolo}</strong></div>
             </div>
           </div>
@@ -1050,48 +1143,6 @@
         </html>
       `);
       j.document.close();
-    }
-
-    function trocarPagamento(tipo, botao) {
-      document.querySelectorAll(".pay-tab").forEach((b) => b.classList.remove("active"));
-      document.querySelectorAll(".pay-panel").forEach((p) => p.classList.remove("active"));
-      botao.classList.add("active");
-      document.getElementById(`painel-${tipo}`).classList.add("active");
-    }
-
-    function copiarChavePix() {
-      navigator.clipboard.writeText(CONFIG.chavePix).then(() => {
-        alert("Chave PIX copiada! Cole no app do seu banco.");
-      }).catch(() => {
-        prompt("Copie a chave PIX:", CONFIG.chavePix);
-      });
-    }
-
-    function montarResumoEscolha() {
-      if (planoEscolhidoFluxo === "combo") {
-        return "Plano escolhido: *Combo Black Friday (R$ 39,99)* — 3 Aulas do Espírito Santo (Aulas 1, 2 e 3).";
-      }
-      if (planoEscolhidoFluxo === "mensal") {
-        return "Plano escolhido: *Acesso Completo Mensal (R$ 49,99 / mês)* — mensalidade de todas as aulas.";
-      }
-      const aulaObj = AULAS.find((a) => a.id === idsEscolhidos[0]);
-      const aula = aulaObj ? aulaObj.titulo : "";
-      return `Plano escolhido: *Aula Avulsa (R$ 19,99)*\n*Aula escolhida:* ${aula}`;
-    }
-
-    function enviarPedidoWhatsApp(tipoExtra) {
-      let msg = "";
-      if (tipoExtra === "cartao") {
-        msg = "Olá, Pastor Dhieyson Kim! Gostaria de informações sobre pagamento no cartão para a Escola Bíblica.";
-      } else {
-        msg = `Olá, Pastor Dhieyson Kim! Quero fazer minha inscrição na Escola Bíblica com Certificado de Acesso.\n\n${montarResumoEscolha()}\n\nSeguem meus dados para geração do meu código de acesso:`;
-      }
-      window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
-    }
-
-    function enviarComprovanteWhatsApp() {
-      const msg = `Olá, Pastor Dhieyson Kim! Acabei de realizar o pagamento para a Escola Bíblica.\n\n${montarResumoEscolha()}\n\nSegue o comprovante do pagamento e meu CPF para emissão do código exclusivo de acesso:`;
-      window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
     document.addEventListener("DOMContentLoaded", inicializarSite);
