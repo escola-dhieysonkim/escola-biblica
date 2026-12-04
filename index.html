@@ -49,7 +49,7 @@
       padding: 0 24px;
     }
 
-    /* ================= HEADER (ESTILO SHALLOM COM CORES OFICIAIS) ================= */
+    /* ================= HEADER ESTILO SHALLOM ================= */
     .site-header {
       background: rgba(6, 6, 8, 0.94);
       backdrop-filter: blur(14px);
@@ -1247,7 +1247,7 @@
 
   <a id="wa-float-link" href="#" target="_blank" class="wa-floating">WhatsApp</a>
 
-  <!-- ================= JAVASCRIPT ================= -->
+  <!-- ================= JAVASCRIPT COM INTEGRAÇÃO SHEETS ================= -->
   <script>
     const CONFIG = {
       whatsapp: "553898435341",
@@ -1256,10 +1256,12 @@
       chavePixExibicao: "3899805-8931",
       nomeRecebedorPix: "Rafaela Cristina da Silva Flávio Alves",
       banco: "CAIXA Econômica Federal (104)",
-      diasMensal: 30
+      diasMensal: 30,
+      // URL do Google Apps Script integrado
+      urlRelatorioSheets: "https://script.google.com/macros/s/AKfycbwXRyFF6xdVs1V7Y3PAICfYAyOA77IgHpqtAIzBb_wzCl7UV96OlDeTQn1ohwc7nFcg/exec"
     };
 
-    /* AS 7 AULAS COMPLETAS (SEM HORÁRIOS IRREAIS) */
+    /* AS 7 AULAS COMPLETAS */
     const AULAS = [
       {
         id: 1,
@@ -1537,7 +1539,7 @@
       window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
-    /* ================= VALIDAÇÃO DE CHAVE ================= */
+    /* ================= VALIDAÇÃO DE CHAVE + ENVIO PARA PLANILHA ================= */
     function confirmarChaveEAbrirAulas() {
       const cpfBruto = document.getElementById("ativar-cpf-input").value;
       const cpfLimpo = cpfBruto.replace(/\D/g, "");
@@ -1613,6 +1615,28 @@
       };
 
       localStorage.setItem(STORAGE_KEY, JSON.stringify(alunoLogado));
+
+      // Dispara gravação automática na planilha privada do Google Sheets
+      if (CONFIG.urlRelatorioSheets && CONFIG.urlRelatorioSheets.includes("/exec")) {
+        let nomeDoCurso = "Aula Avulsa (R$ 19,99)";
+        if (planoValidado === "levitico") nomeDoCurso = "Especialização em Levítico (R$ 39,99)";
+        else if (planoValidado === "combo") nomeDoCurso = "Combo 3 Aulas Espírito Santo (R$ 39,99)";
+        else if (planoValidado === "mensal") nomeDoCurso = "Assinatura Teológica Mensal (R$ 49,99)";
+
+        fetch(CONFIG.urlRelatorioSheets, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            cpf: cpfFormatado,
+            plano: nomeDoCurso,
+            codigo: cod
+          })
+        }).catch(function(err) {
+          console.error("Falha ao registrar na planilha:", err);
+        });
+      }
+
       document.getElementById("ativar-codigo-input").value = "";
       document.getElementById("ativar-cpf-input").value = "";
       renderizarAulas();
