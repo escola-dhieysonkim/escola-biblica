@@ -294,7 +294,7 @@
       border-radius: 999px;
     }
 
-    /* ================= SOBRE O PASTOR (LOGO APÓS O VÍDEO) ================= */
+    /* ================= SOBRE O PASTOR ================= */
     .about-section {
       padding: 34px 0 46px;
     }
@@ -639,7 +639,7 @@
       cursor: pointer;
     }
 
-    /* ================= PLANOS E COMBOS ================= */
+    /* ================= ESPECIALIZAÇÕES & COMBOS ================= */
     .plans-section {
       padding: 44px 0;
     }
@@ -1013,7 +1013,7 @@
     <div class="video-box" id="hero-video-box"></div>
   </section>
 
-  <!-- ================= SOBRE O PASTOR (LOGO APÓS O VÍDEO) ================= -->
+  <!-- ================= SOBRE O PASTOR ================= -->
   <section class="about-section container" id="pastor">
     <div class="about-wrap">
       <div style="display:flex; justify-content:center;">
@@ -1083,6 +1083,21 @@
     <h2 class="section-title">Especializações &amp; <span>Combos</span></h2>
     <div class="plans-grid">
       
+      <!-- Especialização Ezequiel (As 4 Faces dos Querubins) -->
+      <div class="plan-box levitico">
+        <div>
+          <span class="plan-tag green">Especialização Profética</span>
+          <h3>As 4 Faces dos Querubins (Ezequiel)</h3>
+          <div class="plan-value green-txt">R$ 39,99 <small>taxa única</small></div>
+          <p class="plan-info">
+            Estudo aprofundado com 4 aulas sobre o Livro do Profeta Ezequiel: Face de Boi, Face de Homem, Face de Águia e Face de Leão. Acesso vitalício e Certificado Oficial exclusivo.
+          </p>
+        </div>
+        <button type="button" class="btn-card-pix" style="background:#25d366; color:#06210f;" onclick="abrirCheckoutAula(8)">
+          ⚡ GERAR PIX • R$ 39,99
+        </button>
+      </div>
+
       <!-- Especialização Levítico -->
       <div class="plan-box levitico">
         <div>
@@ -1146,7 +1161,7 @@
       <input type="text" id="ativar-cpf-input" class="field-box" placeholder="Ex.: 123.456.789-00" maxlength="14" oninput="mascaraCPF(this)">
 
       <label class="field-lbl" for="ativar-codigo-input">Chave de Acesso recebida no WhatsApp</label>
-      <input type="text" id="ativar-codigo-input" class="field-box" placeholder="Ex.: 123-DKLEV-00 ou 123-DK19-00">
+      <input type="text" id="ativar-codigo-input" class="field-box" placeholder="Ex.: 123-DKEZQ-00, 123-DKLEV-00 ou 123-DK19-00">
 
       <button type="button" class="btn-card-pix" style="width:100%; padding:14px;" onclick="confirmarChaveEAbrirAulas()">
         DESBLOQUEAR E ABRIR MINHAS AULAS
@@ -1247,7 +1262,7 @@
 
   <a id="wa-float-link" href="#" target="_blank" class="wa-floating">WhatsApp</a>
 
-  <!-- ================= JAVASCRIPT COM INTEGRAÇÃO SHEETS ================= -->
+  <!-- ================= JAVASCRIPT ================= -->
   <script>
     const CONFIG = {
       whatsapp: "553898435341",
@@ -1257,11 +1272,10 @@
       nomeRecebedorPix: "Rafaela Cristina da Silva Flávio Alves",
       banco: "CAIXA Econômica Federal (104)",
       diasMensal: 30,
-      // URL do Google Apps Script integrado
       urlRelatorioSheets: "https://script.google.com/macros/s/AKfycbwXRyFF6xdVs1V7Y3PAICfYAyOA77IgHpqtAIzBb_wzCl7UV96OlDeTQn1ohwc7nFcg/exec"
     };
 
-    /* AS 7 AULAS COMPLETAS */
+    /* CATÁLOGO DE AULAS COMPLETO (INCLUINDO EZEQUIEL) */
     const AULAS = [
       {
         id: 1,
@@ -1325,6 +1339,16 @@
         aulasQtd: "1 AULA",
         youtubeUrl: "https://youtu.be/yeWb8xU5o1E",
         tags: ["liderança", "ministério", "igreja", "serviço", "chamado"]
+      },
+      {
+        id: 8,
+        titulo: "As 4 Faces dos Querubins",
+        tema: "Ezequiel",
+        preco: "39,99",
+        aulasQtd: "4 AULAS",
+        // SUBSTITUA O LINK ABAIXO PELO LINK DO SEU VÍDEO DO YOUTUBE:
+        youtubeUrl: "https://youtu.be/https://youtu.be/jhzU0wEP2sw",
+        tags: ["ezequiel", "querubins", "profeta", "face de boi", "face de homem", "face de águia", "face de leão", "profecia"]
       }
     ];
 
@@ -1438,6 +1462,11 @@
           ? `<img src="https://img.youtube.com/vi/${ytId}/hqdefault.jpg" alt="${aula.titulo}" loading="lazy"><div class="course-thumb-mask"><div class="course-thumb-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="#ffffff"><path d="M8 5v14l11-7z"/></svg></div></div>`
           : `<div style="color:var(--purple-light); font-size:0.8rem; display:flex; align-items:center; justify-content:center; height:100%;">Estudo Disponível</div>`;
 
+        let subtituloEspecial = "";
+        if (aula.id === 8) {
+          subtituloEspecial = `<li style="color:#d7a8ff; font-weight:700;">• BOI • HOMEM • ÁGUIA • LEÃO</li>`;
+        }
+
         return `
           <article class="course-card">
             <div>
@@ -1450,8 +1479,9 @@
               </div>
               <h3 class="course-heading">${aula.titulo}</h3>
               <ul class="course-details">
-                <li>• MÓDULO: ${aula.tema}</li>
+                <li>• LIVRO: ${aula.tema}</li>
                 <li>• ${aula.aulasQtd}</li>
+                ${subtituloEspecial}
                 <li>• CERTIFICADO INCLUSO</li>
               </ul>
             </div>
@@ -1475,6 +1505,14 @@
           titulo: "Especialização no Livro de Levítico",
           preco: "R$ 39,99",
           desc: "Curso Completo de Levítico (4 Aulas) + Certificado Oficial de Especialização."
+        };
+      } else if (aula.id === 8) {
+        itemSelecionadoCheckout = {
+          tipo: "ezequiel",
+          id: 8,
+          titulo: "As 4 Faces dos Querubins (Ezequiel)",
+          preco: "R$ 39,99",
+          desc: "Estudo Especial sobre as Faces de Boi, Homem, Águia e Leão (4 Aulas) + Certificado Oficial."
         };
       } else {
         itemSelecionadoCheckout = {
@@ -1539,7 +1577,7 @@
       window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
-    /* ================= VALIDAÇÃO DE CHAVE + ENVIO PARA PLANILHA ================= */
+    /* ================= VALIDAÇÃO DE CHAVE + GRAVAÇÃO NA PLANILHA ================= */
     function confirmarChaveEAbrirAulas() {
       const cpfBruto = document.getElementById("ativar-cpf-input").value;
       const cpfLimpo = cpfBruto.replace(/\D/g, "");
@@ -1561,8 +1599,17 @@
       let dias = 0;
       let idsLiberar = [];
 
-      // 1. Levítico (R$ 39,99) -> Aula 4
+      // 1. Ezequiel - As 4 Faces dos Querubins (R$ 39,99) -> Libera Aula 8
       if (
+        cod === `${p3}-DKEZQ-${u2}` || cod === `${p3}DKEZQ${u2}` ||
+        cod === `${p3}-DK39E-${u2}` || cod === `${p3}DK39E${u2}` ||
+        cod === "DK-EZQ" || cod === "DKEZQ"
+      ) {
+        planoValidado = "ezequiel";
+        idsLiberar = [8];
+      }
+      // 2. Levítico (R$ 39,99) -> Aula 4
+      else if (
         cod === `${p3}-DKLEV-${u2}` || cod === `${p3}DKLEV${u2}` ||
         cod === `${p3}-DK39L-${u2}` || cod === `${p3}DK39L${u2}` ||
         cod === "DK-LEV" || cod === "DKLEV"
@@ -1570,7 +1617,7 @@
         planoValidado = "levitico";
         idsLiberar = [4];
       }
-      // 2. Combo Espírito Santo (R$ 39,99) -> Aulas 1, 2 e 3
+      // 3. Combo Espírito Santo (R$ 39,99) -> Aulas 1, 2 e 3
       else if (
         cod === `${p3}-DK39-${u2}` || cod === `${p3}DK39${u2}` ||
         cod === `${p3}-DKBF-${u2}` || cod === `${p3}DKBF${u2}` ||
@@ -1579,7 +1626,7 @@
         planoValidado = "combo";
         idsLiberar = [1, 2, 3];
       }
-      // 3. Avulsa (R$ 19,99)
+      // 4. Avulsa (R$ 19,99)
       else if (
         cod === `${p3}-DK19-${u2}` || cod === `${p3}DK19${u2}` || cod === "DK-19"
       ) {
@@ -1588,7 +1635,7 @@
           ? [itemSelecionadoCheckout.id]
           : [1, 2, 3, 5, 6, 7];
       }
-      // 4. Mensal (R$ 49,99 / mês)
+      // 5. Mensal (R$ 49,99 / mês)
       else if (
         cod === `${p3}-DK49-${u2}` || cod === `${p3}DK49${u2}` ||
         cod === `${p3}-DKMENSAL-${u2}` || cod === `${p3}DKMENSAL${u2}` ||
@@ -1616,10 +1663,11 @@
 
       localStorage.setItem(STORAGE_KEY, JSON.stringify(alunoLogado));
 
-      // Dispara gravação automática na planilha privada do Google Sheets
+      // Dispara gravação automática no Google Sheets
       if (CONFIG.urlRelatorioSheets && CONFIG.urlRelatorioSheets.includes("/exec")) {
         let nomeDoCurso = "Aula Avulsa (R$ 19,99)";
-        if (planoValidado === "levitico") nomeDoCurso = "Especialização em Levítico (R$ 39,99)";
+        if (planoValidado === "ezequiel") nomeDoCurso = "As 4 Faces dos Querubins - Ezequiel (R$ 39,99)";
+        else if (planoValidado === "levitico") nomeDoCurso = "Especialização em Levítico (R$ 39,99)";
         else if (planoValidado === "combo") nomeDoCurso = "Combo 3 Aulas Espírito Santo (R$ 39,99)";
         else if (planoValidado === "mensal") nomeDoCurso = "Assinatura Teológica Mensal (R$ 49,99)";
 
@@ -1702,6 +1750,7 @@
         : AULAS.filter((a) => Array.isArray(alunoLogado.idsLiberados) && alunoLogado.idsLiberados.includes(a.id));
 
       let nomePlano = "Aula Avulsa (R$ 19,99)";
+      if (alunoLogado.plano === "ezequiel") nomePlano = "Especialização: As 4 Faces dos Querubins (R$ 39,99)";
       if (alunoLogado.plano === "levitico") nomePlano = "Especialização no Livro de Levítico (R$ 39,99)";
       if (alunoLogado.plano === "combo") nomePlano = "Combo Black Friday (3 Aulas Espírito Santo)";
       if (alunoLogado.plano === "mensal") nomePlano = "Acesso Completo Mensal (R$ 49,99 / mês)";
@@ -1754,6 +1803,7 @@
 
       let aulasTexto = "Instituto Teológico Getsêmani — Acesso Oficial";
       if (alunoLogado.plano === "mensal") aulasTexto = "Acesso aos Estudos Teológicos do Instituto Teológico Getsêmani";
+      else if (alunoLogado.plano === "ezequiel") aulasTexto = "Especialização: As 4 Faces dos Querubins (Livro do Profeta Ezequiel)";
       else if (alunoLogado.plano === "levitico") aulasTexto = "Curso de Especialização no Livro de Levítico";
       else if (alunoLogado.plano === "combo") aulasTexto = "Combo Especial: As 3 Fases do Espírito Santo (Aulas 1, 2 e 3)";
       else if (Array.isArray(alunoLogado.idsLiberados) && alunoLogado.idsLiberados.length > 0) {
